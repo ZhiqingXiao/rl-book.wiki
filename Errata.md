@@ -1,6 +1,10 @@
 # 《强化学习：原理与Python实现》勘误
 
-本勘误文档中，“第X行”的计数从0开始计数(X=0,1,2,...)，标题、公式、内联代码记入行数，图、表、代码清单及它们的题注不计入行数。
+### 行数计算方法
+
+本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。标题、公式、内联代码记入行数，图、表、代码清单及它们的题注不计入行数。
+
+[i]: https://latex.codecogs.com/gif.latex?i
 
 ## 第5页第19行
 
@@ -123,26 +127,50 @@
 
 ## 第60页第20~21行
 
-改进后的策略为![P60L20+0]，则有
+证明：对于某个![P60L18+0]柔性策略，用
+
+![P60L19-0]
+
+改进后的策略为![P60L18+2]，则有
 
 ![P60L21-0]
 
+[P60L19-0]: https://latex.codecogs.com/gif.latex?\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)=...
 [P60L21-0]: https://latex.codecogs.com/gif.latex?{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)=\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}\right){q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}=\frac{\varepsilon}{{\left|{{\mathcal{A}}\left(\text{\sffamily{\itshape{s}}}\right)}\right|}}\sum\limits_\text{\sffamily{\itshape{a}}}{{q_\pi&space;}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}&plus;\left({1-\varepsilon}\right)\mathop{\max&space;}\limits_\text{\sffamily{\itshape{a}}}{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)
 
 ### 改为
 
-改进后的策略为![P60L20+0]。在3.2.2节策略改进定理的证明过程中，我们已经证明，只要改进后的策略![P60L20+0]满足
+证明：考虑在![P60L18+0]柔性策略![P60L18+1]上进行如下方式改进得到的![P60L18+1]柔性策略![P60L18+2]：
+
+![P60L18+3]
+
+在3.2.2节策略改进定理的证明过程中，我们已经证明，只要
 
 ![P60L20+1]
 
-则有![P60L20+2]。接下来验证上述不等式。考虑到
+就有![P60L20+2]。接下来验证上述不等式。考虑到
 
 ![P60L21+0]
 
-[P60L20+0]: https://latex.codecogs.com/gif.latex?\pi'
+[P60L18+0]: https://latex.codecogs.com/gif.latex?\varepsilon
+[P60L18+1]: https://latex.codecogs.com/gif.latex?\pi
+[P60L18+2]: https://latex.codecogs.com/gif.latex?\pi'
+[P60L18+3]: https://latex.codecogs.com/gif.latex?\pi'\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)=...
 [P60L20+1]: https://latex.codecogs.com/gif.latex?\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}\right){q_\pi}\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}\ge{v_\pi}\left({{\text{\sffamily{\itshape{S}}}_t}}\right)
 [P60L20+2]: https://latex.codecogs.com/gif.latex?\pi\le\pi'
 [P60L21+0]: https://latex.codecogs.com/gif.latex?\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}\right){q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}=\frac{\varepsilon}{{\left|{{\mathcal{A}}\left(\text{\sffamily{\itshape{s}}}\right)}\right|}}\sum\limits_\text{\sffamily{\itshape{a}}}{{q_\pi&space;}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}&plus;\left({1-\varepsilon}\right)\mathop{\max&space;}\limits_\text{\sffamily{\itshape{a}}}{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)
+
+## 第64页第3行
+
+![P64L3-0]
+
+[P64L3-0]: https://latex.codecogs.com/gif.latex?v\leftarrow&space;v&plus;\frac{1}{c}\left(g-v\right)
+
+### 改为
+
+![P64L3+0]
+
+[P64L3+0]: https://latex.codecogs.com/gif.latex?v\leftarrow&space;v&plus;\frac{\rho}{c}\left(g-v\right)
 
 ## 第77页第2行
 
@@ -257,18 +285,18 @@
 
 [P180L8+0]: https://latex.codecogs.com/gif.latex?\left({\cos{\Theta_{t&plus;1}},\sin{\Theta_{t&plus;1}},\dot\Theta_{t&plus;1}}\right)
 
-## 第180页倒数第2行
+## 第180页第18行
 
-![P180L17-0]在![P180L17+1]的主值区间
+![P180L18-0]在![P180L18+1]的主值区间
 
-[P180L17-0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}}-0.75\sin{\Theta}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
+[P180L18-0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}}-0.75\sin{\Theta}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
 
 ### 改为
 
-![P180L17+0]在![P180L17+1]的主值区间
+![P180L18+0]在![P180L18+1]的主值区间
 
-[P180L17+0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}_t}-0.75\sin{\Theta_t}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
-[P180L17+1]: https://latex.codecogs.com/gif.latex?\[-\pi,&plus;\pi\)
+[P180L18+0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}_t}-0.75\sin{\Theta_t}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
+[P180L18+1]: https://latex.codecogs.com/gif.latex?\[-\pi,&plus;\pi\)
 
 ## 第204页第5~6行
 
