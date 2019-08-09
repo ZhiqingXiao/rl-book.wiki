@@ -184,6 +184,25 @@
 
 [P77L2+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}^{\left(q\right)}={R_{t&plus;1}}&plus;\gamma&space;q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;1}},\text{\sffamily{\itshape{A}}}_{t&plus;1}}\right)
 
+## 第81页算法5-4第2.2.1步
+
+![P81A4-0]
+
+[P81A4-0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R_{t&plus;1}}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{n-1}}{R_{t&plus;n}}&plus;{\gamma^n}v\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}},{\gamma^n}v{\text{\sffamily{\itshape{S}}}_{t&plus;n}}}\right)
+
+### 改为
+
+![P81A4+0]
+
+[P81A4+0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R_{t&plus;1}}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{n-1}}{R_{t&plus;n}}&plus;{\gamma^n}v\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}}}\right)
+
+## 第89页图5-3子图a和子图b（共2处）
+
+![P89F3-0]
+
+### 改为
+
+
 ## 第154页算法8-10第2.3.2步
 
 得到动作![P154A10.2.3.2-0]
