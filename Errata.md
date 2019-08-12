@@ -37,6 +37,14 @@
 [P25L2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 [P25L2+1]: https://latex.codecogs.com/gif.latex?{v_{\pi}}\left(\text{\sffamily{\itshape{s}}}\right)\le{v_*}\left(\text{\sffamily{\itshape{s}}}\right)
 
+## 第27页第0~5行
+
+所有的下标![pi]改为下标![asterisk]（共16处）。
+
+[pi]: https://latex.codecogs.com/gif.latex?\pi
+
+[asterisk]: https://latex.codecogs.com/gif.latex?*
+
 ## 第29页第13行
 
 ![P29L13-0]
@@ -200,20 +208,25 @@
 
 ![P89F3-0]
 
+[P89F3-0]: https://latex.codecogs.com/gif.latex?\left({1-\lambda}\right){\lambda^{T-t-1}}
+
 ### 改为
 
+![P89F3+0]
+
+[P89F3+0]: https://latex.codecogs.com/gif.latex?\lambda^{T-t-1}
 
 ## 第154页算法8-10第2.3.2步
 
-得到动作![P154A10.2.3.2-0]
+得到动作![P154A10-0]
 
-[P154A10.2.3.2-0]: https://latex.codecogs.com/gif.latex?A'
+[P154A10-0]: https://latex.codecogs.com/gif.latex?A'
 
 ### 改为
 
-得到动作![P154A10.2.3.2+0]
+得到动作![P154A10+0]
 
-[P154A10.2.3.2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A'}}}
+[P154A10+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A'}}}
 
 ## 第156页第14~16行
 
@@ -239,21 +252,21 @@
 [P158L15+0]: https://latex.codecogs.com/gif.latex?\max\left(\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0\right)
 [P158L16+0]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\mathop{\rm&space;T}\nolimits}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
 
-## 第157页算法8-11第3.2.3点
+## 第157页算法8-11第3.2.3步
 
-![P157A11.3.2.3-0]，![P157A11.3.2.3-1]
+![P157A11-0]，![P157A11-1]
 
-[P157A11.3.2.3-0]: https://latex.codecogs.com/gif.latex?{\bf{k}}={\nabla_{\boldsymbol{\theta}}}{d_{\textrm{KL}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{\mathrm{EMA}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
-[P157A11.3.2.3-1]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\rm{T}}{\bf{g}}-\delta}}{{{\bf{k}}_t^{\rm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
+[P157A11-0]: https://latex.codecogs.com/gif.latex?{\bf{k}}={\nabla_{\boldsymbol{\theta}}}{d_{\textrm{KL}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{\mathrm{EMA}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
+[P157A11-1]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\rm{T}}{\bf{g}}-\delta}}{{{\bf{k}}_t^{\rm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
 
 ### 改为
 
-![P157A11.3.2.3+0]，![P157A11.3.2.3+1]
+![P157A11+0]，![P157A11+1]
 
-[P157A11.3.2.3+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left(&space;{&space;\cdot&space;|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
-[P157A11.3.2.3+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left({\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right){\bf{k}}
+[P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left(&space;{&space;\cdot&space;|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
+[P157A11+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left({\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right){\bf{k}}
 
-## 第158页倒数第7行，第159页第1~2行
+## 第158页第19行，第159页第1~2行
 
 ![P158L19-0]
 
