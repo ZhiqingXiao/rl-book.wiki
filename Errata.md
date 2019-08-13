@@ -57,6 +57,28 @@
 
 [P29L13+0]: https://latex.codecogs.com/gif.latex?v\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)&space;\ge&space;r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s}}}'}&space;{p\left(&space;{\text{\sffamily{\itshape{s}}}'|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right){v}\left(&space;{\text{\sffamily{\itshape{s}}}'}&space;\right)}&space;,\quad&space;\text{\sffamily{\itshape{s}}}&space;\in&space;{\cal&space;S}
 
+## 第32页代码清单2-4
+
+### 代码改为
+
+```
+def play_once(env, policy):
+    total_reward = 0
+    state = env.reset()
+    while True:
+        loc = np.unravel_index(state, env.shape)
+        print('状态 = {}, 位置 = {}'.format(state, loc), end=' ')
+        action = np.random.choice(env.nA, p=policy[state])
+        next_state, reward, done, _ = env.step(action)
+        print('动作 = {}, 奖励 = {}'.format(action, reward))
+        total_reward += reward
+        if done:
+            break
+        state = next_state
+    return total_reward
+```
+
+
 ## 第38页第21行
 
 ![P38L21-0]
