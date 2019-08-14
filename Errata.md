@@ -26,6 +26,18 @@
 
 动作空间是Discrete(3)
 
+## 第22页第18行
+
+![P22L18-0]
+
+[P22L18-0]: https://latex.codecogs.com/gif.latex?{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)=\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(&space;{\text{\sffamily{\itshape{s'&space;}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)\left[{r&plus;\sum\limits_{\text{\sffamily{\itshape{a'}}}}{\pi\left({\text{\sffamily{\itshape{a'}}}|\text{\sffamily{\itshape{s'}}}}&space;\right){q_\pi}\left({\text{\sffamily{\itshape{s'}}},\text{\sffamily{\itshape{a'}}}}\right)}}\right]}
+
+### 改为
+
+![P22L18+0]
+
+[P22L18+0]: https://latex.codecogs.com/gif.latex?{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)=\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(&space;{\text{\sffamily{\itshape{s'&space;}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)\left[{r&plus;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{a'}}}}{\pi\left({\text{\sffamily{\itshape{a'}}}|\text{\sffamily{\itshape{s'}}}}&space;\right){q_\pi}\left({\text{\sffamily{\itshape{s'}}},\text{\sffamily{\itshape{a'}}}}\right)}}\right]}
+
 ## 第25页第2行
 
 如果对于任意![P25L2+0]，都![P25L2+1]，则称
@@ -78,6 +90,27 @@ def play_once(env, policy):
     return total_reward
 ```
 
+## 第33页代码清单2-6
+
+### 代码改为
+
+```
+def evaluate_bellman(env, policy, gamma=1.):
+    a, b = np.eye(env.nS), np.zeros((env.nS))
+    for state in range(env.nS - 1):
+        for action in range(env.nA):
+            pi = policy[state][action]
+            for p, next_state, reward, done in env.P[state][action]:
+                a[state, next_state] -= (pi * gamma * p)
+                b[state] += (pi * reward * p)
+    v = np.linalg.solve(a, b)
+    q = np.zeros((env.nS, env.nA))
+    for state in range(env.nS - 1):
+        for action in range(env.nA):
+            for p, next_state, reward, done in env.P[state][action]:
+                q[state][action] += ((reward + gamma * v[next_state]) * p)
+    return v, q
+```
 
 ## 第38页第21行
 
