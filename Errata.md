@@ -38,6 +38,54 @@
 
 [P22L18+0]: https://latex.codecogs.com/gif.latex?{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)=\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(&space;{\text{\sffamily{\itshape{s'&space;}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)\left[{r&plus;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{a'}}}}{\pi\left({\text{\sffamily{\itshape{a'}}}|\text{\sffamily{\itshape{s'}}}}&space;\right){q_\pi}\left({\text{\sffamily{\itshape{s'}}},\text{\sffamily{\itshape{a'}}}}\right)}}\right]}
 
+## 第23页第19行
+
+![P23L19-0]
+
+[P23L19-0]: https://latex.codecogs.com/gif.latex?\begin{bmatrix}1&0&x-1&-x&0&0\\\\0&1&0&0&-y&y-1\\\\-\gamma&0&1&0&0&0\\\\\left(\alpha-1\right)\gamma&-\alpha\gamma&0&1&0&0\\\\-\beta\gamma&\left(\beta-1\right)\gamma&0&0&1&0\\\\0&-\gamma&0&0&0&1\end{bmatrix}\begin{bmatrix}v_\pi\left(\text{hungry}\right)\\\\v_\pi\left(\text{full}\right)\\\\q_\pi\left(\text{hungry},\text{none}\right)\\\\q_\pi\left(\text{hungry},\text{eat}\right)\\\\q_\pi\left(\text{full},\text{none}\right)\\\\q_\pi\left(\text{full},\text{eat}\right)\end{bmatrix}=\begin{bmatrix}0\\\\0\\\\2\\\\-4\alpha&plus;3\\\\4\beta-2\\\\-1\end{bmatrix}
+
+### 改为
+
+![P23L19+0]
+
+[P23L19+0]: https://latex.codecogs.com/gif.latex?\begin{bmatrix}1&0&x-1&-x&0&0\\\\0&1&0&0&-y&y-1\\\\-\gamma&0&1&0&0&0\\\\\left(\alpha-1\right)\gamma&-\alpha\gamma&0&1&0&0\\\\-\beta\gamma&\left(\beta-1\right)\gamma&0&0&1&0\\\\0&-\gamma&0&0&0&1\end{bmatrix}\begin{bmatrix}v_\pi\left(\text{hungry}\right)\\\\v_\pi\left(\text{full}\right)\\\\q_\pi\left(\text{hungry},\text{none}\right)\\\\q_\pi\left(\text{hungry},\text{eat}\right)\\\\q_\pi\left(\text{full},\text{none}\right)\\\\q_\pi\left(\text{full},\text{eat}\right)\end{bmatrix}=\begin{bmatrix}0\\\\0\\\\-2\\\\4\alpha-3\\\\-4\beta&plus;2\\\\1\end{bmatrix}
+
+## 第24页代码清单2-1
+
+### 代码改为
+
+```
+import sympy
+from sympy import symbols
+sympy.init_printing()
+v_hungry, v_full = symbols('v_hungry v_full')
+q_hungry_eat, q_hungry_none, q_full_eat, q_full_none = \
+        symbols('q_hungry_eat q_hungry_none q_full_eat q_full_none')
+alpha, beta, x, y, gamma = symbols('alpha beta x y gamma')
+ystem = sympy.Matrix((
+        (1, 0, x-1, -x, 0, 0, 0),
+        (0, 1, 0, 0, -y, y-1, 0),
+        (-gamma, 0, 1, 0, 0, 0, -2),
+        ((alpha-1)*gamma, -alpha*gamma, 0, 1, 0, 0, 4*alpha-3),
+        (-beta*gamma, (beta-1)*gamma, 0, 0, 1, 0, -4*beta+2),
+        (0, -gamma, 0, 0, 0, 1, 1) ))
+sympy.solve_linear_system(system,
+        v_hungry, v_full,
+        q_hungry_eat, q_hungry_none, q_full_eat, q_full_none)
+```
+
+## 第24页第11行
+
+![P24L11-0]
+
+[P24L11-0]: https://latex.codecogs.com/gif.latex?\Delta=\alpha\gamma^2x-\alpha\gamma&space;x&plus;\alpha\gamma&space;x&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1
+
+### 改为
+
+![P24L11+0]
+
+[P24L11+0]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\gamma\right)
+
 ## 第25页第2行
 
 如果对于任意![P25L2+0]，都![P25L2+1]，则称
@@ -57,6 +105,44 @@
 
 [asterisk]: https://latex.codecogs.com/gif.latex?*
 
+## 第27页代码清单2-2
+
+### 代码改为
+
+```
+import sympy
+from sympy import symbols
+sympy.init_printing()
+alpha, beta, gamma = symbols('alpha beta gamma')
+v_hungry, v_full = symbols('v_hungry v_full')
+q_hungry_eat, q_hungry_none, q_full_eat, q_full_none = \
+        symbols('q_hungry_eat q_hungry_none q_full_eat q_full_none')
+xy_tuples = ((0, 1), (0, 0), (1, 1), (1, 0))
+for x, y in xy_tuples:
+    system = sympy.Matrix((
+            (1, 0, x-1, -x, 0, 0, 0),
+            (0, 1, 0, 0, -y, y-1, 0),
+            (-gamma, 0, 1, 0, 0, 0, -2),
+            ((alpha-1)*gamma, -alpha*gamma, 0, 1, 0, 0, 4*alpha-3),
+            (-beta*gamma, (beta-1)*gamma, 0, 0, 1, 0, -4*beta+2),
+            (0, -gamma, 0, 0, 0, 1, 1) ))
+    result = sympy.solve_linear_system(system,
+            v_hungry, v_full,
+            q_hungry_eat, q_hungry_none, q_full_eat, q_full_none, simplification=True)
+    msgx = 'v(饿) = q(饿,{}吃)'.format('' if x else '不')
+    msgy = 'v(饱) = q(饱,{}吃)'.format('不' if y else '')
+    print('==== {}, {} ==== x = {}, y = {} ===='.format(msgx, msgy, x, y))
+    display(result)
+    print('q(饿,不吃) - q(饿,吃) =')
+    display(sympy.simplify(result[q_hungry_none] - result[q_hungry_eat]))
+    print('q(饱,不吃) - q(饱,吃) =')
+    display(sympy.simplify(result[q_full_none] - result[q_full_eat]))
+```
+
+## 第28~29页
+
+4种情况求解数值错误，以Jupyter Notebook里记载为准
+
 ## 第29页第13行
 
 ![P29L13-0]
@@ -67,7 +153,7 @@
 
 ![P29L13+0]
 
-[P29L13+0]: https://latex.codecogs.com/gif.latex?v\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)&space;\ge&space;r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s}}}'}&space;{p\left(&space;{\text{\sffamily{\itshape{s}}}'|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right){v}\left(&space;{\text{\sffamily{\itshape{s}}}'}&space;\right)}&space;,\quad&space;\text{\sffamily{\itshape{s}}}&space;\in&space;{\cal&space;S}
+[P29L13+0]: https://latex.codecogs.com/gif.latex?v\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)&space;\ge&space;r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s}}}'}&space;{p\left(&space;{\text{\sffamily{\itshape{s}}}'|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right){v}\left(&space;{\text{\sffamily{\itshape{s}}}'}&space;\right)}&space;,\quad&space;\text{\sffamily{\itshape{s}}}&space;\in&space;\mathcal{S},\text{\sffamily{\itshape{a}}}&space;\in&space;\mathcal{A}
 
 ## 第32页代码清单2-4
 
@@ -111,6 +197,27 @@ def evaluate_bellman(env, policy, gamma=1.):
                 q[state][action] += ((reward + gamma * v[next_state]) * p)
     return v, q
 ```
+
+## 第34页第2行
+
+![P34L2-0]
+
+[P34L2-0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+### 改为
+
+![P34L2+0]
+
+[P34L2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}
+
+
+## 第36页第2行
+
+![P29L13-0]
+
+### 改为
+
+![P29L13+0]
 
 ## 第38页第21行
 
@@ -292,8 +399,8 @@ def evaluate_bellman(env, policy, gamma=1.):
 ![P158L16-0]
 
 [P158L14-0]: https://latex.codecogs.com/gif.latex?{\lambda_t}=\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}}
-[P158L15-0]: https://latex.codecogs.com/gif.latex?\max\left(\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0\right)
-[P158L16-0]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\textrm{T}}&space;{{\bf{g}}}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
+[P158L15-0]: https://latex.codecogs.com/gif.latex?\max\left\\{\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0\right\\}
+[P158L16-0]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left\\{{\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0}\right\\}{{\bf{k}}_t}
 
 ### 改为
 
@@ -304,22 +411,22 @@ def evaluate_bellman(env, policy, gamma=1.):
 ![P158L16+0]
 
 [P158L14+0]: https://latex.codecogs.com/gif.latex?{\lambda_t}=\frac{{{\bf{k}}_t^{\mathop{\rm&space;T}\nolimits}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\mathop{\rm&space;T}\nolimits}&space;{{\bf{k}}_t}}}
-[P158L15+0]: https://latex.codecogs.com/gif.latex?\max\left(\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0\right)
-[P158L16+0]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\mathop{\rm&space;T}\nolimits}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
+[P158L15+0]: https://latex.codecogs.com/gif.latex?\max\left\\{\frac{{{\bf{k}}_t^{\textrm{T}}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0\right\\}
+[P158L16+0]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left\\{{\frac{{{\bf{k}}_t^{\mathop{\rm&space;T}\nolimits}{{\bf{g}}_t}-\delta}}{{{\bf{k}}_t^{\textrm{T}}{{\bf{k}}_t}}},0}\right\\}{{\bf{k}}_t}
 
 ## 第157页算法8-11第3.2.3步
 
 ![P157A11-0]，![P157A11-1]
 
 [P157A11-0]: https://latex.codecogs.com/gif.latex?{\bf{k}}={\nabla_{\boldsymbol{\theta}}}{d_{\textrm{KL}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{\mathrm{EMA}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
-[P157A11-1]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left({\frac{{{\bf{k}}_t^{\rm{T}}{\bf{g}}-\delta}}{{{\bf{k}}_t^{\rm{T}}{{\bf{k}}_t}}},0}\right){{\bf{k}}_t}
+[P157A11-1]: https://latex.codecogs.com/gif.latex?{{\bf{z}}_t}={{\bf{g}}_t}-\max\left\\{{\frac{{{\bf{k}}_t^{\rm{T}}{\bf{g}}-\delta}}{{{\bf{k}}_t^{\rm{T}}{{\bf{k}}_t}}},0}\right\\}{{\bf{k}}_t}
 
 ### 改为
 
 ![P157A11+0]，![P157A11+1]
 
 [P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left(&space;{&space;\cdot&space;|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
-[P157A11+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left({\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right){\bf{k}}
+[P157A11+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left\\{{\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right\\}{\bf{k}}
 
 ## 第158页第19行，第159页第1~2行
 
