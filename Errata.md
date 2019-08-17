@@ -71,19 +71,43 @@ ystem = sympy.Matrix((
         (0, -gamma, 0, 0, 0, 1, 1) ))
 sympy.solve_linear_system(system,
         v_hungry, v_full,
-        q_hungry_eat, q_hungry_none, q_full_eat, q_full_none)
+        q_hungry_none, q_hungry_eat, q_full_none, q_full_eat)
 ```
 
-## 第24页第11行
+## 第24页第2行~第11行
 
-![P24L11-0]
+### 求解有误，更改如下
 
-[P24L11-0]: https://latex.codecogs.com/gif.latex?\Delta=\alpha\gamma^2x-\alpha\gamma&space;x&plus;\alpha\gamma&space;x&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1
+![P24L2+0]饿![P24L2+1]
 
-### 改为
+![P24L2+0]饱![P24L3+0]
+
+![P24L4+0]饿,吃![P24L4+1]
+
+![P24L5+0]
+
+![P24L4+0]饿,不吃![P24L6+0]
+
+![P24L4+0]饱,吃![P24L7+0]
+
+![P24L4+0]饱,不吃![P24L8+0]
+
+![P24L9+0]
+
+其中
 
 ![P24L11+0]
 
+[P24L2+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(
+[P24L2+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma&space;xy-3\alpha\gamma&space;x&plus;4\alpha&space;x-\beta\gamma&space;xy-2\beta\gamma&space;y&plus;\gamma&space;x&plus;2\gamma-x-2\right)
+[P24L3+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma&space;xy&plus;\alpha\gamma&space;x-\beta\gamma&space;xy&plus;2\beta\gamma&space;y-4\beta&space;y-\gamma&space;y-\gamma&plus;y&plus;1\right)
+[P24L4+0]: https://latex.codecogs.com/gif.latex?q_\pi\left(
+[P24L4+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy-\alpha\gamma^2x-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;2\alpha\gamma&space;x&plus;\alpha\gamma&space;y-&space;5\alpha\gamma&plus;4\alpha-\beta\gamma^2xy&plus;\beta\gamma^2y-\right.
+[P24L5+0]: https://latex.codecogs.com/gif.latex?\left.3\beta\gamma&space;y&plus;\gamma^2x-\gamma^2-\gamma&space;x&plus;4\gamma-3\right\)
+[P24L6+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2\right)
+[P24L7+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy&plus;\alpha\gamma&space;x-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y-\gamma^2y&plus;\gamma&space;y-\gamma&plus;1\right)
+[P24L8+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy&plus;\beta\gamma^2x&plus;\beta\gamma^2y-\beta\gamma^2-\beta\gamma&space;x-3\beta\gamma&space;y&plus;\right.
+[P24L9+0]: https://latex.codecogs.com/gif.latex?\left.5\beta&space;y-4\beta-\gamma^2&plus;\gamma^2&plus;\gamma&space;y-3\gamma&plus;2\right\)
 [P24L11+0]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\gamma\right)
 
 ## 第25页第2行
@@ -117,7 +141,7 @@ alpha, beta, gamma = symbols('alpha beta gamma')
 v_hungry, v_full = symbols('v_hungry v_full')
 q_hungry_eat, q_hungry_none, q_full_eat, q_full_none = \
         symbols('q_hungry_eat q_hungry_none q_full_eat q_full_none')
-xy_tuples = ((0, 1), (0, 0), (1, 1), (1, 0))
+xy_tuples = ((0, 0), (1, 0), (0, 1), (1, 1))
 for x, y in xy_tuples:
     system = sympy.Matrix((
             (1, 0, x-1, -x, 0, 0, 0),
@@ -128,7 +152,7 @@ for x, y in xy_tuples:
             (0, -gamma, 0, 0, 0, 1, 1) ))
     result = sympy.solve_linear_system(system,
             v_hungry, v_full,
-            q_hungry_eat, q_hungry_none, q_full_eat, q_full_none, simplification=True)
+            q_hungry_none, q_hungry_eat, q_full_none, q_full_eat, simplification=True)
     msgx = 'v(饿) = q(饿,{}吃)'.format('' if x else '不')
     msgy = 'v(饱) = q(饱,{}吃)'.format('不' if y else '')
     print('==== {}, {} ==== x = {}, y = {} ===='.format(msgx, msgy, x, y))
@@ -141,17 +165,15 @@ for x, y in xy_tuples:
 
 ## 第27页第10行~第29页第8行
 
-（求解有误，以此为准）
+### 求解有误，更改如下
 
-### 更改如下
-
-接下来，我们对这个Bellman最优方程进行进一步的分析。通过比较Bellman最优方程和Bellman期望方程，我们可以知道，考虑Bellman最优方程的解无非就是在Bellman期望方程中的![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们先比较Bellman期望方程的解中![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小，以及![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
+接下来，我们对这个Bellman最优方程进行进一步的分析。通过比较Bellman最优方程和Bellman期望方程，我们可以知道，考虑Bellman最优方程的解无非就是在Bellman期望方程中的![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们先比较Bellman期望方程的解中![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小，以及![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
 
 ![P28+5]
 
 进而比较大小可以只比较分母部分。
 
-首先来比较![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小。注意到![P28+1]饱,不吃![P28+6]饱,吃![P28+2]等价于
+首先来比较![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小。注意到![P28+1]饱,吃![P28+6]饱,不吃![P28+2]等价于
 ![P28+7]
 
 ![P28+8]
@@ -168,9 +190,9 @@ for x, y in xy_tuples:
 
 ![P28+12]
 
-而这是不可能成立的。所以总是有![P28+1]饱,不吃![P28+13]饱,吃![P28+2]。这样我们在求解Bellman最优方程时就不需要再考虑![P28+14]的情况，进而可以固定![P28+15]。
+而这是不可能成立的。所以总是有![P28+1]饱,吃![P28+13]饱,不吃![P28+2]。这样我们在求解Bellman最优方程时就不需要再考虑![P28+14]的情况，进而可以固定![P28+15]。
 
-接下来比较![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。注意到![P28+1]饿,不吃![P28+6]饿,吃![P28+2]等价于
+接下来比较![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。注意到![P28+1]饿,吃![P28+6]饿,不吃![P28+2]等价于
 ![P28+16]
 
 ![P28+17]
@@ -187,31 +209,29 @@ for x, y in xy_tuples:
 
 ![P28+20]
 
-所以，当![P28+20]时![P28+21]饿,不吃![P28+22]饿,吃![P28+2]进而![P28+23]饿![P28+24]饿,吃![P28+2]，否则![P28+25]有![P28+21]饿,不吃![P28+26]饿,吃![P28+2]进而![P28+23]饿![P28+24]饿,不吃![P28+2]。
+所以，当![P28+20]时![P28+21]饿,吃![P28+22]饿,不吃![P28+2]进而![P28+23]饿![P28+24]饿,不吃![P28+2]，否则![P28+25]有![P28+21]饿,吃![P28+26]饿,不吃![P28+2]进而![P28+23]饿![P28+24]饿,吃![P28+2]。
 
 综合上述分析,有以下两种情况。
 
-**情况I**：当![P28+25]时，有![P28+23]饿![P28+24]饿,不吃![P28+2]且![P28+23]饱![P28+24]饱,不吃![P28+2]，将 ![P28+27]代入有
+**情况I**：当![P28+20]时，有![P28+23]饿![P28+24]饿,不吃![P28+2]且![P28+23]饱![P28+24]饱,吃![P28+2]，将 ![P28+27]代入有
 
-![P28+23]饱,吃![P28+28]
+![P28+32]饿,吃![P28+28]
 
-![P28+23]饱![P28+24]饱,不吃![P28+29]
+![P28+23]饿![P28+24]饿,不吃![P28+29]
 
-![P28+23]饿,吃![P28+30]
+![P28+23]饱![P28+24]饱,吃![P28+30]
 
-![P28+23]饿![P28+24]饱,不吃![P28+31]
+![P28+32]饱,不吃![P28+31]
 
-其中![P28+32]。
+**情况II**：当![P28+25]时，有![P28+23]饿![P28+24]饿,吃![P28+2]且![P28+23]饱![P28+24]饱,吃![P28+2]，将![P28+33]代入有
 
-**情况II**：当![P28+20]时，有![P28+23]饿![P28+24]饿,吃![P28+2]且![P28+23]饱![P28+24]饱,不吃![P28+2]，将![P28+33]代入有
+![P28+23]饿![P28+24]饿,吃![P28+34]
 
-![P28+23]饱,吃![P28+34]
+![P28+32]饿,不吃![P28+35]
 
-![P28+23]饱![P28+24]饱,不吃![P28+35]
+![P28+23]饱![P28+24]饱,吃![P28+36]
 
-![P28+23]饿![P28+24]饱,吃![P28+36]
-
-![P28+23]饿,不吃![P28+37]
+![P28+32]饱,不吃![P28+37]
 
 其中![P28+38]。
 
@@ -229,32 +249,32 @@ for x, y in xy_tuples:
 [P28+11]: https://latex.codecogs.com/gif.latex?-\alpha\gamma&space;x-\beta\gamma&space;y&plus;\gamma&space;x&plus;\gamma&space;y&plus;3\le0
 [P28+12]: https://latex.codecogs.com/gif.latex?\gamma&space;x\left(1-\alpha\right)&plus;\gamma&space;y\left(1-\gamma\right)&plus;3\le&space;0
 [P28+13]: https://latex.codecogs.com/gif.latex?\left.\right\)\ge&space;q_\pi\left(\right.
-[P28+14]: https://latex.codecogs.com/gif.latex?y=0
-[P28+15]: https://latex.codecogs.com/gif.latex?y=1
+[P28+14]: https://latex.codecogs.com/gif.latex?y=1
+[P28+15]: https://latex.codecogs.com/gif.latex?y=0
 [P28+16]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;2\alpha\gamma&space;x&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y&plus;\gamma^2x-\gamma^2-\gamma&space;x&plus;4\gamma-3\le
 [P28+17]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2
 [P28+18]: https://latex.codecogs.com/gif.latex?-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1\le0
 [P28+19]: https://latex.codecogs.com/gif.latex?\alpha\gamma&space;y-\alpha\gamma&plus;4\alpha-\beta\gamma&space;y&plus;\gamma-1\le0
-[P28+20]: https://latex.codecogs.com/gif.latex?\gamma\le\frac{1-4\alpha}{1-\beta}
+[P28+20]: https://latex.codecogs.com/gif.latex?\gamma\le\frac{1-4\alpha}{1-\alpha}
 [P28+21]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
 [P28+22]: https://latex.codecogs.com/gif.latex?\left.\right\)\le&space;q_\ast\left(\right.
 [P28+23]: https://latex.codecogs.com/gif.latex?v_\ast\left(\right.
 [P28+24]: https://latex.codecogs.com/gif.latex?\left.\right\)=q_\ast\left(\right.
-[P28+25]: https://latex.codecogs.com/gif.latex?\gamma>\frac{1-4\alpha}{1-\beta}
+[P28+25]: https://latex.codecogs.com/gif.latex?\gamma>\frac{1-4\alpha}{1-\alpha}
 [P28+26]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\ast\left(\right.
-[P28+27]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(0,1\right)
-[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\textrm{II}}\left(2\alpha\gamma&plus;\beta\gamma-4\beta-\gamma&plus;2\right)
-[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\textrm{II}}&space;\left(\alpha&space;{\gamma&space;^2}&space;&plus;&space;\alpha&space;\gamma&space;-&space;3\beta&space;\gamma&space;&plus;&space;{\gamma&space;^2}&space;&plus;&space;1\right)
-[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\textrm{II}}\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma&plus;\gamma^2&plus;\gamma-2\right)
-[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\textrm{II}}\left(-2\alpha\gamma&plus;4\alpha-3\beta\gamma&plus;3\gamma-3\right)
-[P28+32]: https://latex.codecogs.com/gif.latex?\Delta_\textrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha-\beta\right)\gamma\right)
-[P28+33]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,1\right)
-[P28+34]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(2\alpha\gamma&plus;\beta\gamma-4\beta-2\gamma&plus;2\right)
-[P28+35]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(\alpha\gamma^2&plus;\alpha\gamma-3\beta\gamma&plus;\gamma^2&plus;1\right)
-[P28+36]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma&plus;\gamma^2&plus;\gamma-2\right)
-[P28+37]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-2\alpha\gamma&plus;4\alpha-3\beta\gamma&plus;3\gamma-3\right)
+[P28+27]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(0,0\right)
+[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{2}{1-\gamma}
+[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(-\alpha\gamma+4\alpha+\gamma-3\right)
+[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
+[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(\beta\gamma-4\beta-\gamma+2\right)
+[P28+32]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
+[P28+33]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,0\right)
+[P28+34]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-3\alpha\gamma&plus;4\alpha+3\gamma-3\right)
+[P28+35]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma&plus;\gamma^2&plus;\gamma-2\right)
+[P28+36]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
+[P28+37]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma+4\beta\gamma-4\beta+&plus;\gamma^2-3\gamma+2\right)
 
-[P28+38]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha-\beta\right)\gamma\right)
+[P28+38]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha\right)\gamma\right)
 
 
 ## 第29页第13行
@@ -268,6 +288,55 @@ for x, y in xy_tuples:
 ![P29L13+0]
 
 [P29L13+0]: https://latex.codecogs.com/gif.latex?v\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)&space;\ge&space;r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s}}}'}&space;{p\left(&space;{\text{\sffamily{\itshape{s}}}'|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right){v}\left(&space;{\text{\sffamily{\itshape{s}}}'}&space;\right)}&space;,\quad&space;\text{\sffamily{\itshape{s}}}&space;\in&space;\mathcal{S},\text{\sffamily{\itshape{a}}}&space;\in&space;\mathcal{A}
+
+## 第29页第21行
+
+![P29L21-0]，![P29L21-1]
+
+[P29L21-0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\textrm{hungry}\right)=10
+
+[P29L21-1]: https://latex.codecogs.com/gif.latex?v_\pi\left(\textrm{full}\right)=8\frac{3}{4}
+
+### 改为
+
+![P29L21+0]，![P29L21+1]
+
+[P29L21+0]: https://latex.codecogs.com/gif.latex?v_\ast\left(\textrm{hungry}\right)=\frac{35}{11}
+
+[P29L21+1]: https://latex.codecogs.com/gif.latex?v_\ast\left(\textrm{full}\right)=5
+
+## 第29第第23行
+
+![P29L23-0]，![P29L23-1]，![P29L23-2]，![P29L23-3]
+
+[P29L23-0]: https://latex.codecogs.com/gif.latex?q_\pi\left(\textrm{hungry},\textrm{none}\right)=7\frac{2}{3}
+[P29L23-1]: https://latex.codecogs.com/gif.latex?q_\pi\left(\textrm{hungry},\textrm{eat}\right)=10
+[P29L23-2]: https://latex.codecogs.com/gif.latex?q_\pi\left(\textrm{full},\textrm{none}\right)=6
+[P29L23-3]: https://latex.codecogs.com/gif.latex?q_\pi\left(\textrm{full},\textrm{eat}\right)=8\frac{3}{4}
+
+### 改为
+
+![P29L23+0]，![P29L23+1]，![P29L23+2]，![P29L23+3]
+
+[P29L23+0]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{none}\right)=\frac{35}{11}
+[P29L23+1]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{eat}\right)=\frac{6}{11}
+[P29L23+2]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{none}\right)=5
+[P29L23+3]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{eat}\right)=\frac{21}{11}
+
+## 第30页第4行~第20行
+
+### 求解有误，更改如下
+
+**情况I**：当![P28+20]时，最优策略为
+
+![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃
+
+**情况II**：当![P28+25]时，最优策略为
+
+![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]吃
+
+[P30L5+0]: https://latex.codecogs.com/gif.latex?\pi_\ast\left(\right.
+[P30L5+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=
 
 ## 第32页代码清单2-4
 
@@ -349,7 +418,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P39L5-0]
 
-考虑到![P35L6-0]是任取的，所以有
+考虑到![P39L6-0]是任取的，所以有
 
 ![P39L7-0]
 
@@ -361,7 +430,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P39L5+0]
 
-考虑到![P35L6+0]是任取的，所以有
+考虑到![P39L6+0]是任取的，所以有
 
 ![P39L7+0]
 
@@ -444,6 +513,73 @@ def evaluate_bellman(env, policy, gamma=1.):
 [P39L21+1]: https://latex.codecogs.com/gif.latex?t\left(\text{\sffamily{\itshape{x}}}\right)=\text{\sffamily{\itshape{x}}}
 
 [P39L21+2]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{x}}}
+
+## 第42页第8行
+
+![P42L8-0]
+
+[P42L8-0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)\le{q}_\pi\left(\text{\sffamily{\itshape{s}}},\pi'\left(&space;\text{\sffamily{\itshape{s}}}\right)\right),\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+### 改为
+
+![P42L8+0]
+
+[P42L8+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)\le\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)},\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+## 第42页第12行~第43页第11行
+
+### 证明更新如下
+
+不等式（3-1）等价于
+
+![P42L13+0]
+
+
+进而有
+
+![P43L0+0]
+
+考虑到
+
+![P43L1+0]
+
+所以
+
+![P43L3+0]
+
+进而有
+
+![P43L5+0]
+
+![P43L6+0]
+
+![P43L7+0]
+
+![P43L8+0]
+
+![P43L9+0]
+
+![P43L10+0]
+
+![P43L11+0]
+
+![P43L12+0]
+
+![P43L13+0]
+
+[P42L13+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)={\mathop{\rm{E}}\nolimits}_{\pi'}\left[v_\pi\left({\text{\sffamily{\itshape{S}}}_t}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le{\mathop{\rm{E}}\nolimits_{\pi'}}\left[&space;{q_\pi\left({{\text{\sffamily{\itshape{S}}}_t},{\text{\sffamily{\itshape{A}}}_t}}&space;\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}&space;\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+[P43L0+0]: https://latex.codecogs.com/gif.latex?{\mathop{\rm{E}}\nolimits}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]\le{\mathop{\rm{E}}\nolimits}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L1+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},{\text{\sffamily{\itshape{A}}}_{t&plus;\tau}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]=\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{G_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L3+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{G_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L5+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)=\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_t\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L6+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L7+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma\mathop{\rm{E}}\nolimits_{\pi'}\left[G_{t&plus;2}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L8+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{{R_{t&plus;2}}&plus;\gamma^2v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L9+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{{R_{t&plus;2}}&plus;\gamma^2R_{t&plus;3}&plus;\gamma^3v_\pi\left({{\text{\sffamily{\itshape{S}}}_{t&plus;3}}}\right)}|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L10+0]: https://latex.codecogs.com/gif.latex?\cdots
+[P43L11+0]: https://latex.codecogs.com/gif.latex?\le{\mathop{\rm&space;E}\nolimits_{\pi'}}\left[{R_{t&plus;1}}&plus;\gamma{R}_{t&plus;2}&plus;\gamma^2{R_{t&space;&plus;&space;3}}&plus;\gamma^3R_{t&space;&plus;&space;4}&plus;\cdots|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]
+[P43L12+0]: https://latex.codecogs.com/gif.latex?\le{\mathop{\rm&space;E}\nolimits_{\pi'}}\left[G_t|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]
+[P43L13+0]: https://latex.codecogs.com/gif.latex?=v_{\pi'}\left(\text{\sffamily{\itshape{s}}}\right)
 
 ## 第60页第20~21行
 
