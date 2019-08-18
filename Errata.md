@@ -62,7 +62,7 @@ v_hungry, v_full = symbols('v_hungry v_full')
 q_hungry_eat, q_hungry_none, q_full_eat, q_full_none = \
         symbols('q_hungry_eat q_hungry_none q_full_eat q_full_none')
 alpha, beta, x, y, gamma = symbols('alpha beta x y gamma')
-ystem = sympy.Matrix((
+system = sympy.Matrix((
         (1, 0, x-1, -x, 0, 0, 0),
         (0, 1, 0, 0, -y, y-1, 0),
         (-gamma, 0, 1, 0, 0, 0, -2),
@@ -157,10 +157,6 @@ for x, y in xy_tuples:
     msgy = 'v(饱) = q(饱,{}吃)'.format('不' if y else '')
     print('==== {}, {} ==== x = {}, y = {} ===='.format(msgx, msgy, x, y))
     display(result)
-    print('q(饿,不吃) - q(饿,吃) =')
-    display(sympy.simplify(result[q_hungry_none] - result[q_hungry_eat]))
-    print('q(饱,不吃) - q(饱,吃) =')
-    display(sympy.simplify(result[q_full_none] - result[q_full_eat]))
 ```
 
 ## 第27页第10行~第29页第8行
@@ -482,15 +478,15 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 [P39L15+0]: https://latex.codecogs.com/gif.latex?{t_*}\left({v'}\right)\left(\text{\sffamily{\itshape{s}}}\right)-{t_*}\left({v''}\right)\left(\text{\sffamily{\itshape{s}}}\right)
 
-[P39L16+0]: https://latex.codecogs.com/gif.latex?=\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}&space;\in&space;{\cal&space;A}}&space;\left[&space;{r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}}&space;\in&space;{\mathcal&space;S}}&space;{p\left(&space;{\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)v'\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;}&space;\right]&space;-&space;\mathop&space;{\max&space;}\limits_{\text{\sffamily{\itshape{s'}}}&space;\in&space;{\cal&space;A}}&space;\left[&space;{r\left(&space;{\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}}&space;\in&space;{\mathcal&space;S}}}&space;{p\left(&space;{\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right]
+[P39L16+0]: https://latex.codecogs.com/gif.latex?=\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)v'\left({\text{\sffamily{\itshape{s'}}}}\right)}}\right]-\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{A}}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal&space;S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right]
 
-[P37L17+0]: https://latex.codecogs.com/gif.latex?\le&space;\mathop&space;{\max&space;}\limits_{\text{\sffamily{\itshape{a'}}}&space;\in&space;{\mathcal&space;A}}&space;\left|&space;{\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}}&space;\in&space;{\mathcal&space;S}}&space;{p\left(&space;{\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a'}}}}&space;\right)\left(&space;{v'\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)&space;-&space;v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right)}&space;}&space;\right|
+[P37L17+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left|{\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)\left({v'\left(&space;{\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s'}}}}\right)}\right)}}\right|
 
-[P37L18+0]: https://latex.codecogs.com/gif.latex?\le\gamma\mathop{\max}\limits_{\text{\sffamily{\itshape{a'&space;}}}\in&space;{\mathcal&space;A}}&space;\left|&space;{\sum\limits_{\text{\sffamily{\itshape{s'}}}\in&space;{\mathcal&space;S}}&space;{p\left(&space;{\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)}&space;}&space;\right|\mathop&space;{\max}\limits_{\text{\sffamily{\itshape{s'}}}&space;\in&space;{\mathcal&space;S}}&space;\left|&space;{v'\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)-v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right|
+[P37L18+0]: https://latex.codecogs.com/gif.latex?\le\gamma\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left|{\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}}\right|\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}\left|{v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right|
 
-[P37L18+1]: https://latex.codecogs.com/gif.latex?\le\gamma&space;d\left({v',v''}\right)
+[P37L18+1]: https://latex.codecogs.com/gif.latex?\le\gamma{d}_\infty\left({v',v''}\right)
 
-[P37L19+0]: https://latex.codecogs.com/gif.latex?\left|&space;{{t_*}\left(&space;{v'}&space;\right)\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)-{t_*}\left(&space;{v''}&space;\right)\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)}&space;\right|&space;\le&space;\gamma&space;d\left(&space;{v',v''}&space;\right)
+[P37L19+0]: https://latex.codecogs.com/gif.latex?\left|{{t_*}\left(v'\right)\left(\text{\sffamily{\itshape{s}}}\right)-{t_*}\left(v''\right)\left(\text{\sffamily{\itshape{s}}}\right)}\right|\le\gamma&space;d_\infty\left(v',v''\right)
 
 [P37L19+1]: https://latex.codecogs.com/gif.latex?t_*
 
@@ -573,13 +569,27 @@ def evaluate_bellman(env, policy, gamma=1.):
 [P43L3+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{G_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
 [P43L5+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)=\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_t\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L6+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
-[P43L7+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma\mathop{\rm{E}}\nolimits_{\pi'}\left[G_{t&plus;2}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L7+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;2}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L8+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{{R_{t&plus;2}}&plus;\gamma^2v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L9+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{{R_{t&plus;2}}&plus;\gamma^2R_{t&plus;3}&plus;\gamma^3v_\pi\left({{\text{\sffamily{\itshape{S}}}_{t&plus;3}}}\right)}|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L10+0]: https://latex.codecogs.com/gif.latex?\cdots
 [P43L11+0]: https://latex.codecogs.com/gif.latex?\le{\mathop{\rm&space;E}\nolimits_{\pi'}}\left[{R_{t&plus;1}}&plus;\gamma{R}_{t&plus;2}&plus;\gamma^2{R_{t&space;&plus;&space;3}}&plus;\gamma^3R_{t&space;&plus;&space;4}&plus;\cdots|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]
 [P43L12+0]: https://latex.codecogs.com/gif.latex?\le{\mathop{\rm&space;E}\nolimits_{\pi'}}\left[G_t|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]
 [P43L13+0]: https://latex.codecogs.com/gif.latex?=v_{\pi'}\left(\text{\sffamily{\itshape{s}}}\right)
+
+## 第52页代码清单3-10
+
+### 代码改为
+
+```
+policy_vi, v_vi = iterate_value(env)
+print('状态价值函数 =')
+print(v_vi.reshape(4, 4))
+print('最优策略 =')
+print(np.argmax(policy_vi, axis=1).reshape(4, 4))
+episode_rewards = [play_policy(env, policy_vi) for _ in range(100)]
+print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
+```
 
 ## 第60页第20~21行
 
