@@ -530,7 +530,6 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P42L13+0]
 
-
 进而有
 
 ![P43L0+0]
@@ -565,8 +564,8 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 [P42L13+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)={\mathop{\rm{E}}\nolimits}_{\pi'}\left[v_\pi\left({\text{\sffamily{\itshape{S}}}_t}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le{\mathop{\rm{E}}\nolimits_{\pi'}}\left[&space;{q_\pi\left({{\text{\sffamily{\itshape{S}}}_t},{\text{\sffamily{\itshape{A}}}_t}}&space;\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}&space;\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 [P43L0+0]: https://latex.codecogs.com/gif.latex?{\mathop{\rm{E}}\nolimits}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]\le{\mathop{\rm{E}}\nolimits}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
-[P43L1+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},{\text{\sffamily{\itshape{A}}}_{t&plus;\tau}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]=\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{G_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
-[P43L3+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{G_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L1+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},{\text{\sffamily{\itshape{A}}}_{t&plus;\tau}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]=\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{R_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L3+0]: https://latex.codecogs.com/gif.latex?\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{R_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
 [P43L5+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)=\mathop{\rm{E}}\nolimits_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_t\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L6+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L7+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;1}&plus;\gamma\mathop{\rm{E}}\nolimits_{\pi'}\left[R_{t&plus;2}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;2}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
@@ -626,6 +625,18 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P60L20+2]: https://latex.codecogs.com/gif.latex?\pi\le\pi'
 [P60L21+0]: https://latex.codecogs.com/gif.latex?\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}\right){q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}=\frac{\varepsilon}{{\left|{{\mathcal{A}}\left(\text{\sffamily{\itshape{s}}}\right)}\right|}}\sum\limits_\text{\sffamily{\itshape{a}}}{{q_\pi&space;}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}&plus;\left({1-\varepsilon}\right)\mathop{\max&space;}\limits_\text{\sffamily{\itshape{a}}}{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)
 
+## 第61页算法4-6第2.3.3步
+
+![P61A6-0]
+
+[P61A6-0]: https://latex.codecogs.com/gif.latex?\pi\left({\text{\sffamily{\itshape{A}}}^*}|{\text{\sffamily{\itshape{S}}}_t}\right)\leftarrow\pi\left(\text{\sffamily{\itshape{A}}}^*|\text{\sffamily{\itshape{S}}}_t\right)&plus;\left(1-\varepsilon\right)
+
+### 改为
+
+![P61A6+0]
+
+[P61A6+0]: https://latex.codecogs.com/gif.latex?\pi\left({\text{\sffamily{\itshape{A}}}^*}|{\text{\sffamily{\itshape{S}}}_t}\right)\leftarrow1-\varepsilon
+
 ## 第64页第3行
 
 ![P64L3-0]
@@ -637,6 +648,18 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 ![P64L3+0]
 
 [P64L3+0]: https://latex.codecogs.com/gif.latex?v\leftarrow&space;v&plus;\frac{\rho}{c}\left(g-v\right)
+
+## 第64页第16行
+
+![P64L16-0]
+
+[P64L16-0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}^{\left(q\right)}=\left\{\begin{matrix}&space;{R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;\gamma^{n-1}{R_{t&plus;n}}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;1}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}&space;\right),}&t&plus;n<T,\\R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{T-t-&space;1}}{R_T},&t&plus;n\ge&space;T.&space;\end{matrix}\right.
+
+### 改为
+
+![P64L16+0]
+
+[P64L16+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;n}^{\left(q\right)}=\left\{\begin{matrix}&space;{R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;\gamma^{n-1}{R_{t&plus;n}}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}&space;\right),}&t&plus;n<T,\\R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{T-t-&space;1}}{R_T},&t&plus;n\ge&space;T.&space;\end{matrix}\right.
 
 ## 第77页第2行
 
