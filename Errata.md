@@ -685,6 +685,30 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P81A4+0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R_{t&plus;1}}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{n-1}}{R_{t&plus;n}}&plus;{\gamma^n}v\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}}}\right)
 
+## 第84页算法5-8步骤2.2
+
+前一个步骤2.2的编号应为2.1。
+
+## 第85页第11行
+
+![P85L11-0]
+
+[P85L11-0]: https://latex.codecogs.com/gif.latex?=\prod\limits_{\tau=t}^{t&plus;n-1}{\frac{{\pi\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}{{b\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}}
+
+### 改为
+
+![P85L11+0]
+
+[P85L11+0]: https://latex.codecogs.com/gif.latex?=\prod\limits_{\tau=t+1}^{t&plus;n-1}{\frac{{\pi\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}{{b\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}}
+
+## 第87页算法505第2.1步
+
+初始化状态动作对
+
+### 改为
+
+初始化状态
+
 ## 第89页图5-3子图a和子图b（共2处）
 
 ![P89F3-0]
@@ -696,6 +720,20 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 ![P89F3+0]
 
 [P89F3+0]: https://latex.codecogs.com/gif.latex?\lambda^{T-t-1}
+
+## 第90页第20行
+
+![P90L20-0]，所以![P90L20-1]
+
+[P90L20-0]: https://latex.codecogs.com/gif.latex?U_{\tau:t}=R_{\tau&plus;1}&plus;\cdots&plus;\gamma^{t-\tau-1}U_{t:t&plus;1}
+[P90L20-1]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}
+
+### 改为
+
+![P90L20+0]，所以![P90L20+1]
+
+[P90L20+0]: https://latex.codecogs.com/gif.latex?U_{\tau:t}=R_{\tau&plus;1}&plus;\cdots&plus;\gamma^{t-\tau-1}U_{t-1:t}
+[P90L20+1]: https://latex.codecogs.com/gif.latex?U_{t-1:t}
 
 ## 第154页算法8-10第2.3.2步
 
