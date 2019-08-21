@@ -389,7 +389,6 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 [P34L2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}
 
-
 ## 第36页第2行
 
 ![P29L13-0]
@@ -397,6 +396,13 @@ def evaluate_bellman(env, policy, gamma=1.):
 ### 改为
 
 ![P29L13+0]
+
+## 第38页第11行和第14行
+
+这里的![d]都是指![doo]（共3处）。
+
+[d]: https://latex.codecogs.com/gif.latex?d
+[doo]: https://latex.codecogs.com/gif.latex?d_\infty
 
 ## 第38页第21行
 
@@ -701,7 +707,7 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P85L11+0]: https://latex.codecogs.com/gif.latex?=\prod\limits_{\tau=t+1}^{t&plus;n-1}{\frac{{\pi\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}{{b\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}}
 
-## 第87页算法505第2.1步
+## 第87页算法5-11第2.1步
 
 初始化状态动作对
 
@@ -734,6 +740,169 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P90L20+0]: https://latex.codecogs.com/gif.latex?U_{\tau:t}=R_{\tau&plus;1}&plus;\cdots&plus;\gamma^{t-\tau-1}U_{t-1:t}
 [P90L20+1]: https://latex.codecogs.com/gif.latex?U_{t-1:t}
+
+## 第91页算法5-13
+
+### 将第1步的
+
+初始化资格迹![P91A13-0]。
+
+[P91A13-0]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\leftarrow{0},\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)
+
+### 移动到2.1步
+
+## 第91页算法5-13第2.2.2步~2.2.5步
+
+### 改为
+
+2.2.2 根据输入策略![P91A13+0]或是迭代的最优价值函数![P91A13+1]确定动作![P91A13+2]；
+
+2.2.3（更新资格迹）![P91A13+3]，![P91A13+4]；
+
+2.2.4（计算回报的估计值）![P91A13+5]；
+
+2.2.5（更新价值）更新![P91A13+6]以减小![P91A13+7]（如![P91A13+8]）;
+
+[P91A13+0]: https://latex.codecogs.com/gif.latex?\pi\left(\cdot|\text{\sffamily{\itshape{S'}}}\right)
+[P91A13+1]: https://latex.codecogs.com/gif.latex?q\left(\text{\sffamily{\itshape{S'}}},\cdot\right)
+[P91A13+2]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A'}}}
+[P91A13+3]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\leftarrow\gamma\lambda{e}\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right),\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)
+[P91A13+4]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}}\right)\leftarrow{1}+\beta{e}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}}\right)
+[P91A13+5]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S'}}},\text{\sffamily{\itshape{A'}}}\right)
+[P91A13+6]: https://latex.codecogs.com/gif.latex?q\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
+[P91A13+7]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right){\left[U-q\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\right]}^2,\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)
+[P91A13+8]: https://latex.codecogs.com/gif.latex?q\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\leftarrow{q}\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)+\alpha{e}\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\left[U-q\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)\right],\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)
+
+## 第92页算法5-14第1步
+
+### 删去
+
+初始化资格迹![P92A14-0]。
+
+[P92A14-0]: https://latex.codecogs.com/gif.latex?c\left(\text{\sffamily{\itshape{s}}}\right)\leftarrow{0},\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+## 第92页算法5-14第2.1步
+
+### 增加
+
+初始化资格迹![P92A14+0]。
+
+[P92A14+0]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}}\right)\leftarrow{0},\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+## 第92页算法5-14第2.2.5步
+
+### 改为
+
+2.2.5（更新价值）更新![P92A14+1]以减小![P92A14+2]（如![P92A14+3]）。
+
+[P92A14+1]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)
+[P92A14+2]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}}\right){\left[U-v\left(\text{\sffamily{\itshape{s}}}\right)\right]}^2,\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+[P92A14+3]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)\leftarrow{q}\left(\text{\sffamily{\itshape{s}}}\right)+\alpha{e}\left(\text{\sffamily{\itshape{s}}}\right)\left[U-v\left(\text{\sffamily{\itshape{s}}}\right)\right],\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+## 第99页代码清单5-12
+
+### 改为
+
+```
+class SARSALambdaAgent(SARSAAgent):
+    def __init__(self, env, lambd=0.5, beta=1.,
+            gamma=0.9, learning_rate=0.1, epsilon=.01):
+        super().__init__(env, gamma=gamma, learning_rate=learning_rate,
+                epsilon=epsilon)
+        self.lambd = lambd
+        self.beta = beta
+        self.e = np.zeros((env.observation_space.n, env.action_space.n))
+        
+    def learn(self, state, action, reward, next_state, done, next_action):
+        # 更新资格迹
+        self.e *= (self.lambd * self.gamma)
+        self.e[state, action] = 1. + self.beta * self.e[state, action]
+        
+        # 更新价值
+        u = reward + self.gamma * \
+                self.q[next_state, next_action] * (1. - done)
+        td_error = u - self.q[state, action]
+        self.q += self.learning_rate * self.e * td_error
+        
+        # 为下一回合初始化资格迹
+        if done:
+            self.e *= 0.
+
+agent = SARSALambdaAgent(env)
+```
+
+## 第102页第5行
+
+回合的损失为![P102L5-0]。如果我们沿着![P102L5-0]
+
+[P102L5-0]: https://latex.codecogs.com/gif.latex?\sum\nolimits_{t=0}^T{{\left[G_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]}^2}
+
+### 改为
+
+回合的损失为![P102L5+0]。如果我们沿着![P102L5+0]
+
+[P102L5+0]: https://latex.codecogs.com/gif.latex?\sum\nolimits_{t=0}^{T-1}{{\left[G_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]}^2}
+
+## 第103页第5行
+
+![P103L5-0]
+
+[P103L5-0]: https://latex.codecogs.com/gif.latex?\sum\nolimits_{t=0}^T{{\left[U_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]}^2}
+
+### 改为
+
+![P102L5+0]
+
+[P102L5+0]: https://latex.codecogs.com/gif.latex?\sum\nolimits_{t=0}^{T-1}{{\left[U_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]}^2}
+
+## 第104页算法6-3第2.2.4步
+
+![P104A3-0]
+
+[P104A3-0]: https://latex.codecogs.com/gif.latex?\mathbf{w}\leftarrow\mathbf{w}&plus;\alpha\left[G-q\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)\right]\nabla{q}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)
+
+### 改为
+
+![P104A3+0]
+
+[P104A3+0]: https://latex.codecogs.com/gif.latex?\mathbf{w}\leftarrow\mathbf{w}&plus;\alpha\left[U-q\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)\right]\nabla{q}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)
+
+## 第104页第5行
+
+算法6-5
+
+### 改为
+
+算法6-3
+
+## 第105页算法6-5
+
+### 删去该算法
+
+## 第106页算法6-6第2.1步
+
+### 增加
+
+初始化资格迹![P106A6+0]。
+
+[P106A6+0]: https://latex.codecogs.com/gif.latex?\mathbf{z}\leftarrow\mathbf{0}
+
+## 第106页算法6-7第2.1步
+
+### 增加
+
+初始化资格迹![P106A6+0]。
+
+## 第143页算法8-4
+
+### 将第1步的
+
+初始化资格迹![P143A4+0]，![P143A4+1]。
+
+[P143A4+0]: https://latex.codecogs.com/gif.latex?\mathbf{z}^{\left({\boldsymbol{\theta}}\right)}\leftarrow\mathbf{0}
+[P143A4+1]: https://latex.codecogs.com/gif.latex?\mathbf{z}^{\left(\mathbf{w}\right)}\leftarrow\mathbf{0}
+
+### 移动到第2.1步
 
 ## 第154页算法8-10第2.3.2步
 
