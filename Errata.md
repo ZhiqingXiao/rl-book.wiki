@@ -893,6 +893,30 @@ agent = SARSALambdaAgent(env)
 
 初始化资格迹![P106A6+0]。
 
+## 第112页第12行
+
+![P112L12-0]
+
+[P112L12-0]: https://latex.codecogs.com/gif.latex?P_i=\frac{p_i}{\sum_{k}{p_k}}
+
+### 改为
+
+![P112L12+0]
+
+[P112L12+0]: https://latex.codecogs.com/gif.latex?\frac{p_i}{\sum_{k}{p_k}}
+
+## 第112页第14行
+
+其中![P112L14+0]是时序差分误差，
+
+### 改为
+
+其中![P112L14+0]是时序差分误差（定义为![P112L14+1]或![P112L14+2]），
+
+[P112L14+0]: https://latex.codecogs.com/gif.latex?\delta_i
+[P112L14+1]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)
+[P112L14+2]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)
+
 ## 第143页算法8-4
 
 ### 将第1步的
