@@ -983,6 +983,62 @@ agent = SARSALambdaAgent(env)
 
 [P129L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
 
+## 第140页算法8-1第2.2步
+
+2.2（决定初始动作）用![P140A1+1]得到动作![P140A1+2]；
+
+### 改为
+
+2.2（决定初始状态动作对）选择状态![P140A1+0]，用![P140A1+1]得到动作![P140A1+2]；
+
+[P140A1+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S}}}
+[P140A1+1]: https://latex.codecogs.com/gif.latex?\pi\left(\cdot|\text{\sffamily{\itshape{S}}};\boldsymbol{\theta}\right)
+[P140A1+2]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A}}}
+
+## 第141页算法8-2的第2.2步至第2.3.3步，第143页算法8-4的第2.2步至第2.3.3步
+
+2.2（决定初始动作）用![P140A1+1]得到动作![P140A1+2]；
+
+2.3 如果回合未结束，执行以下操作：
+
+2.3.1（采样）根据状态![P140A1+0]和动作![P140A1+2]得到采样![P141A2+0]和下一状态![P141A2+1]；
+
+2.3.2（执行）用![P141A2-0]得到动作![P141A2-1]
+
+2.3.3（估计回报）![P141A2-2]
+
+[P141A2-0]: https://latex.codecogs.com/gif.latex?\pi\left(\cdot|\text{\sffamily{\itshape{S'}}};\boldsymbol{\theta}\right)
+[P141A2-1]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A'}}}
+[P141A2-2]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S'}}},\text{\sffamily{\itshape{A'}}};\mathbf{w}\right)
+
+### 改为
+
+2.2（决定初始状态）选择状态![P140A1+0]；
+
+2.3 如果回合未结束，执行以下操作：
+
+2.3.1（采样）用![P140A1+1]得到动作![P140A1+2]；
+
+2.3.2（执行）执行动作![P140A1+2]，得到奖励![P141A2+0]和观测![P141A2+1]；
+
+2.3.3（估计回报）![P141A2+2]
+
+[P141A2+0]: https://latex.codecogs.com/gif.latex?R
+[P141A2+1]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S'}}}
+[P141A2+2]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)
+
+## 第141页算法8-2的第2.3.7步，第143页算法8-4的第2.3.9步
+
+![P141A2+3]，![P141A2-3]
+
+[P141A2-3]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A}}}\leftarrow\text{\sffamily{\itshape{A'}}}
+
+### 改为
+
+![P141A2+3]
+
+[P141A2+3]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S}}}\leftarrow\text{\sffamily{\itshape{S'}}}
+
 ## 第143页算法8-4
 
 ### 将第1步的
@@ -993,6 +1049,20 @@ agent = SARSALambdaAgent(env)
 [P143A4+1]: https://latex.codecogs.com/gif.latex?\mathbf{z}^{\left(\mathbf{w}\right)}\leftarrow\mathbf{0}
 
 ### 移动到第2.1步
+
+## 第145页算法8-5第2.4步
+
+最小化![P145A5-0]
+
+[P145A5-0]: https://latex.codecogs.com/gif.latex?\left[G_t-v\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]^2
+
+### 改为
+
+最小化![P145A5+0]
+
+[P145A5+0]: https://latex.codecogs.com/gif.latex?\left[G_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]^2
+
+
 
 ## 第154页算法8-10第2.3.2步
 
