@@ -917,6 +917,72 @@ agent = SARSALambdaAgent(env)
 [P112L14+1]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)
 [P112L14+2]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)
 
+## 第127页第18行
+
+![P127L18-0]
+
+[P127L18-0]: https://latex.codecogs.com/gif.latex?=\mathrm{E}\left[\gamma^t{q}_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t\right)\nabla\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]
+
+### 改为
+
+![P127L18+0]
+
+[P127L18+0]: https://latex.codecogs.com/gif.latex?=\mathrm{E}\left[\gamma^t{q}_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t\right)\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]
+
+## 第127页第20行
+
+![P127L20-0]
+
+[P127L20-0]: https://latex.codecogs.com/gif.latex?\mathrm{E}\left[\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^t}q_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{a}}}\right)\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]=\mathrm{E}\left[\gamma^t{q}_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t\right)\nabla\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]=\mathrm{E}\left[\gamma^t{G_t}\nabla\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]
+
+### 改为
+
+![P127L20+0]
+
+[P127L20+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}\left[\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^t}q_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{a}}}\right)\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]=\mathrm{E}\left[\gamma^t{q}_{\pi\left(\boldsymbol{\theta}\right)}\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t\right)\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]=\mathrm{E}\left[\gamma^t{G_t}\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)\right]
+
+## 第129页第10~11行
+
+![P129L10-0]
+
+![P129L11-0]
+
+[P129L10-0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^t\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right)\nabla\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
+[P129L11-0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^tG_t\nabla\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
+
+### 改为
+
+![P129L10+0]
+
+![P129L11+0]
+
+[P129L10+0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^t\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right)\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
+[P129L11+0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^tG_t\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
+
+## 第130页第4行
+
+![P130L4-0]
+
+[P130L4-0]: https://latex.codecogs.com/gif.latex?\mathrm{E}\left[-2\gamma^t\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right){\left[&space;{\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}&space;\right]}^2\right]
+
+### 改为
+
+![P130L4+0]
+
+[P130L4+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}\left[-2\gamma^{2t}\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right){\left[&space;{\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}&space;\right]}^2\right]
+
+## 第129页第13行和第18行（2处）、第130页第4行、第131页第4行和第5行
+
+![P129L13-0]
+
+[P129L13-0]: https://latex.codecogs.com/gif.latex?R_t&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+
+### 改为
+
+![P129L13+0]
+
+[P129L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+
 ## 第143页算法8-4
 
 ### 将第1步的
