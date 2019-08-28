@@ -2,7 +2,7 @@
 
 ### 行数计算方法
 
-本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。标题、公式、内联代码记入行数，图、表、代码清单及它们的题注不计入行数。
+本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。小节标题、公式、内联代码记入行数，章标题、图、表、代码清单及它们的题注不计入行数。
 
 [i]: https://latex.codecogs.com/gif.latex?i
 
@@ -333,6 +333,14 @@ for x, y in xy_tuples:
 
 [P30L5+0]: https://latex.codecogs.com/gif.latex?\pi_\ast\left(\right.
 [P30L5+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=
+
+## 第31页第12行
+
+回合奖励为各步奖励之。
+
+### 改为
+
+回合奖励为各步奖励之和。
 
 ## 第32页代码清单2-4
 
@@ -1060,9 +1068,7 @@ agent = SARSALambdaAgent(env)
 
 最小化![P145A5+0]
 
-[P145A5+0]: https://latex.codecogs.com/gif.latex?\left[G_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)\right]^2
-
-
+[P145A5+0]: https://latex.codecogs.com/gif.latex?\left[G_t-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]^2
 
 ## 第154页算法8-10第2.3.2步
 
