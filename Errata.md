@@ -1132,6 +1132,14 @@ agent = SARSALambdaAgent(env)
 
 [P158L19+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A}}}_t=\text{\sffamily{\itshape{a}}}
 
+## 第159页第8行
+
+和最优动作价值函数。
+
+### 改为
+
+和最优状态价值函数。
+
 ## 第162页第7行
 
 ![P162L7-0]
