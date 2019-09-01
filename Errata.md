@@ -901,6 +901,18 @@ agent = SARSALambdaAgent(env)
 
 初始化资格迹![P106A6+0]。
 
+## 第109页算法6-8输出和第1步
+
+![P109A8-0]
+
+[P109A8-0]: https://latex.codecogs.com/gif.latex?q\left(\text{\sffamily{\itshape{s}}}_t,\text{\sffamily{\itshape{a}}}_t;\mathbf{w}\right)
+
+### 改为
+
+![P109A8+0]
+
+[P109A8+0]: https://latex.codecogs.com/gif.latex?q\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}};\mathbf{w}\right)
+
 ## 第112页第12行
 
 ![P112L12-0]
