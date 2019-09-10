@@ -737,6 +737,19 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P89F3+0]: https://latex.codecogs.com/gif.latex?\lambda^{T-t-1}
 
+## 第90页第8行
+
+时序差分目标![P90L8+0]的权重是![P90L8-0]。
+
+[P90L8-0]: https://latex.codecogs.com/gif.latex?\left(1-\lambda\right)\lambda^n
+
+### 改为
+
+时序差分目标![P90L8+0]的权重是![P90L8+1]。
+
+[P90L8+0]: https://latex.codecogs.com/gif.latex?U_{t-n:t}
+[P90L8+1]: https://latex.codecogs.com/gif.latex?\left(1-\lambda\right)\lambda^{n-1}
+
 ## 第90页第20行
 
 ![P90L20-0]，所以![P90L20-1]
