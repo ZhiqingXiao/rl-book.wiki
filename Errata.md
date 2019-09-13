@@ -994,6 +994,14 @@ agent = SARSALambdaAgent(env)
 [P129L10+0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^t\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right)\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
 [P129L11+0]: https://latex.codecogs.com/gif.latex?=\sum\limits_\text{\sffamily{\itshape{a}}}{\gamma^tG_t\nabla\pi\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}
 
+## 第129页第24行
+
+值函数的估计是可以得到的。
+
+### 改为
+
+值函数的估计。
+
 ## 第130页第4行
 
 ![P130L4-0]
