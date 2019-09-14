@@ -1014,6 +1014,16 @@ agent = SARSALambdaAgent(env)
 
 [P130L4+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}\left[-2\gamma^{2t}\left(G_t-B\left(\text{\sffamily{\itshape{S}}}_t\right)\right){\left[&space;{\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)}&space;\right]}^2\right]
 
+## 第130页第11行
+
+由于梯度![P130L11-0]并不会预先知道
+
+[P130L11-0]: https://latex.codecogs.com/gif.latex?\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)
+
+### 改为
+
+由于这个值并不会预先知道
+
 ## 第129页第13行和第18行（2处）、第130页第4行、第131页第4行和第5行
 
 ![P129L13-0]
