@@ -1016,13 +1016,13 @@ agent = SARSALambdaAgent(env)
 
 ## 第130页第11行
 
-由于梯度![P130L11-0]并不会预先知道
+不过，由于梯度![P130L11-0]并不会预先知道，所以实际应用时
 
 [P130L11-0]: https://latex.codecogs.com/gif.latex?\nabla\ln\pi\left(\text{\sffamily{\itshape{A}}}_t|\text{\sffamily{\itshape{S}}}_t;\boldsymbol{\theta}\right)
 
 ### 改为
 
-由于这个值并不会预先知道
+但是，在实际应用中，无法事先知道这个值，所以
 
 ## 第129页第13行和第18行（2处）、第130页第4行、第131页第4行和第5行
 
@@ -1035,6 +1035,18 @@ agent = SARSALambdaAgent(env)
 ![P129L13+0]
 
 [P129L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+
+## 第140页第4行
+
+得到![P140L4-0]。
+
+[P140L4-0]: https://latex.codecogs.com/gif.latex?\Psi_t=\gamma^t\left[R_t&plus;v\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]
+
+### 改为
+
+得到![P140L4+0]。
+
+[P140L4+0]: https://latex.codecogs.com/gif.latex?\Psi_t=\gamma^t\left[R_t&plus;\gamma{v}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]
 
 ## 第140页算法8-1第2.2步
 
