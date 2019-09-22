@@ -1131,6 +1131,22 @@ agent = SARSALambdaAgent(env)
 
 [P145A5+0]: https://latex.codecogs.com/gif.latex?\left[G_t-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]^2
 
+## 第148页第7行
+
+minimize
+
+### 改为
+
+maximize
+
+## 第151页第6行
+
+minimize
+
+### 改为
+
+maximize
+
 ## 第154页算法8-10第2.3.2步
 
 得到动作![P154A10-0]
