@@ -125,6 +125,20 @@ sympy.solve_linear_system(system,
 [P25L2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 [P25L2+1]: https://latex.codecogs.com/gif.latex?{v_{\pi}}\left(\text{\sffamily{\itshape{s}}}\right)\le{v_*}\left(\text{\sffamily{\itshape{s}}}\right)
 
+## 第26页第2行和第7行
+
+![P26L2-0]
+
+（共2处）
+
+[P26L2-0]: https://latex.codecogs.com/gif.latex?\gamma\sum_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}},r\mid\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}v_*\left(\text{\sffamily{\itshape{s'}}}\right)
+
+### 改为
+
+![P26L2+0]
+
+[P26L2+0]: https://latex.codecogs.com/gif.latex?\gamma\sum_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}\mid\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}v_*\left(\text{\sffamily{\itshape{s'}}}\right)
+
 ## 第27页第0~5行
 
 所有的下标![pi]改为下标![asterisk]（共16处）。
@@ -669,18 +683,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P64L3+0]: https://latex.codecogs.com/gif.latex?v\leftarrow&space;v&plus;\frac{\rho}{c}\left(g-v\right)
 
-## 第64页第16行
-
-![P64L16-0]
-
-[P64L16-0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}^{\left(q\right)}=\left\{\begin{matrix}&space;{R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;\gamma^{n-1}{R_{t&plus;n}}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;1}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}&space;\right),}&t&plus;n<T,\\R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{T-t-&space;1}}{R_T},&t&plus;n\ge&space;T.&space;\end{matrix}\right.
-
-### 改为
-
-![P64L16+0]
-
-[P64L16+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;n}^{\left(q\right)}=\left\{\begin{matrix}&space;{R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;\gamma^{n-1}{R_{t&plus;n}}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}&space;\right),}&t&plus;n<T,\\R_{t&plus;1}&plus;\gamma{R_{t&plus;2}}&plus;\cdots&plus;{\gamma^{T-t-&space;1}}{R_T},&t&plus;n\ge&space;T.&space;\end{matrix}\right.
-
 ## 第77页第2行
 
 ![P77L2-0]
@@ -692,6 +694,18 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 ![P77L2+0]
 
 [P77L2+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}^{\left(q\right)}={R_{t&plus;1}}&plus;\gamma&space;q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;1}},\text{\sffamily{\itshape{A}}}_{t&plus;1}}\right)
+
+## 第77页第15行
+
+![P77L15-0]
+
+[P77L15-0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;1}^{\left(q\right)}=\left\\{\begin{matrix}{R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{n-1}{R}_{t&plus;n}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;1}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}\right),}&t&plus;n<T,\\\\R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{T-t-1}R_T,&t&plus;n\ge{T}.\end{matrix}\right.
+
+### 改为
+
+![P77L15+0]
+
+[P77L15+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;n}^{\left(q\right)}=\left\\{\begin{matrix}{R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{n-1}{R}_{t&plus;n}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}\right),}&t&plus;n<T,\\\\R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{T-t-1}R_T,&t&plus;n\ge{T}.\end{matrix}\right.
 
 ## 第81页算法5-4第2.2.1步
 
