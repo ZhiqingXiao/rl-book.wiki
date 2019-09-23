@@ -1258,6 +1258,18 @@ maximize
 [P162L11+0]: https://latex.codecogs.com/gif.latex?\dot\Theta'_t\in\left[{-4\pi,4\pi}\right]
 [P162L11+1]: https://latex.codecogs.com/gif.latex?\dot\Theta''_t\in\left[{-9\pi,9\pi}\right]
 
+## 第176页第8行
+
+方差为![P176L8-0]，
+
+[P176L8-0]: https://latex.codecogs.com/gif.latex?\frac{\sigma^2}{2\theta}\left(1-e^{-2\theta}\right)
+
+### 改为
+
+方差为![P176L8+0]，
+
+[P176L8+0]: https://latex.codecogs.com/gif.latex?\frac{\sigma^2}{2\theta}\left(1-e^{-2\theta{t}}\right)
+
 ## 第180页第8行
 
 下一观测![P180L8-0]。
@@ -1282,6 +1294,18 @@ maximize
 
 [P180L18+0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}_t}-0.75\sin{\Theta_t}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
 [P180L18+1]: https://latex.codecogs.com/gif.latex?\[-\pi,&plus;\pi\)
+
+## 第181页第1行
+
+值![P181L1-0]和
+
+[P181L1-0]: https://latex.codecogs.com/gif.latex?\left|\dot{\Theta}\right|
+
+### 改为
+
+[P181L1+0]: https://latex.codecogs.com/gif.latex?\left|\dot{\Theta}_t\right|
+
+值![P181L1+0]和
 
 ## 第204页第5~6行
 
