@@ -1108,7 +1108,7 @@ agent = SARSALambdaAgent(env)
 
 [P141A2+0]: https://latex.codecogs.com/gif.latex?R
 [P141A2+1]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S'}}}
-[P141A2+2]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)
+[P141A2+2]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{v}\left(\text{\sffamily{\itshape{S'}}};\mathbf{w}\right)
 
 ## 第141页算法8-2的第2.3.7步，第143页算法8-4的第2.3.9步
 
