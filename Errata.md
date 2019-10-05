@@ -1211,6 +1211,9 @@ maximize
 [P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left(&space;{&space;\cdot&space;|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
 [P157A11+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left\\{{\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right\\}{\bf{k}}
 
+## 第157页算法8-11
+将第3.3步重新编号为第3.2.4步。
+
 ## 第158页第19行，第159页第1~2行
 
 ![P158L19-0]
