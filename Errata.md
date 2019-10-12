@@ -1234,6 +1234,26 @@ maximize
 
 和最优状态价值函数。
 
+## 第159页第27行
+
+其中目标![P1259L27-0]；
+
+[P1259L27-0]: https://latex.codecogs.com/gif.latex?U^{\left(q\right)}_t=R_{t&plus;1}&plus;\gamma{v}\left({\text{\sffamily{\itshape{S}}};\mathbf{w}^\left(v\right)}_\textrm{target}\right)
+
+### 改为
+
+其中目标![P1259L27+0]；
+
+[P1259L27+0]: https://latex.codecogs.com/gif.latex?U^{\left(q\right)}_t=R_{t&plus;1}&plus;\gamma{v}\left({\text{\sffamily{\itshape{S'}}};\mathbf{w}^\left(v\right)}_\textrm{target}\right)
+
+## 第160页算法8-12第2.2.2步
+
+对应的回报![P1259L27-0]
+
+### 改为
+
+对应的回报![P1259L27+0]
+
 ## 第162页第7行
 
 ![P162L7-0]
@@ -1245,7 +1265,6 @@ maximize
 ![P162L7+0]
 
 [P162L7+0]: https://latex.codecogs.com/gif.latex?D''_t=\frac{1}{2}\cos\Theta''_t&plus;\frac{5}{4}
-
 
 ## 第162页第11~12行
 
@@ -1260,6 +1279,10 @@ maximize
 
 [P162L11+0]: https://latex.codecogs.com/gif.latex?\dot\Theta'_t\in\left[{-4\pi,4\pi}\right]
 [P162L11+1]: https://latex.codecogs.com/gif.latex?\dot\Theta''_t\in\left[{-9\pi,9\pi}\right]
+
+## 第164页代码清单8-2
+
+`learn()`方法中计算`y`的代码有误，应参照代码清单8-1进行计算。
 
 ## 第176页第8行
 
