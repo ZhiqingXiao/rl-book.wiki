@@ -111,8 +111,8 @@ sympy.solve_linear_system(system,
 [P24L6+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2\right)
 [P24L7+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy&plus;\alpha\gamma&space;x-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y-\gamma^2y&plus;\gamma&space;y-\gamma&plus;1\right)
 [P24L8+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta}\left(\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy&plus;\beta\gamma^2x&plus;\beta\gamma^2y-\beta\gamma^2-\beta\gamma&space;x-3\beta\gamma&space;y&plus;\right.
-[P24L9+0]: https://latex.codecogs.com/gif.latex?\left.5\beta&space;y-4\beta-\gamma^2&plus;\gamma^2&plus;\gamma&space;y-3\gamma&plus;2\right\)
-[P24L11+0]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\gamma\right)
+[P24L9+0]: https://latex.codecogs.com/gif.latex?\left.5\beta\gamma-4\beta-\gamma^2{y}&plus;\gamma^2&plus;\gamma{y}-3\gamma&plus;2\right\)
+[P24L11+0]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha{x}-\beta{y}\right)\gamma\right)
 
 ## 第25页第2行
 
@@ -181,13 +181,14 @@ for x, y in xy_tuples:
 
 ### 求解有误，更改如下
 
-接下来，我们对这个Bellman最优方程进行进一步的分析。通过比较Bellman最优方程和Bellman期望方程，我们可以知道，考虑Bellman最优方程的解无非就是在Bellman期望方程中的![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们先比较Bellman期望方程的解中![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小，以及![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
+接下来，我们对这个Bellman最优方程进行进一步的分析。比较Bellman最优方程和Bellman期望方程可以发现，Bellman最优方程的解正是在Bellman期望方程中![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们用Bellman期望方程的解的形式来表示Bellman最优方程的解，并比较其中![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小，以及![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
 
 ![P28+5]
 
 进而比较大小可以只比较分母部分。
 
 首先来比较![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小。注意到![P28+1]饱,吃![P28+6]饱,不吃![P28+2]等价于
+
 ![P28+7]
 
 ![P28+8]
@@ -204,9 +205,10 @@ for x, y in xy_tuples:
 
 ![P28+12]
 
-而这是不可能成立的。所以总是有![P28+1]饱,吃![P28+13]饱,不吃![P28+2]。这样我们在求解Bellman最优方程时就不需要再考虑![P28+14]的情况，进而可以固定![P28+15]。
+这时我们注意到，如果![P28+13]饿![P28+14]饿,不吃![P28+2]，即![P28+15]，考虑到![P28+15.1]，上述不等式不可能成立，这时会有![P28+1]饱,吃![P28+15.2]饱,不吃![P28+2]，进而有![P28+13]饱![P28+14]饱,吃![P28+2]。
 
 接下来比较![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。注意到![P28+1]饿,吃![P28+6]饿,不吃![P28+2]等价于
+
 ![P28+16]
 
 ![P28+17]
@@ -219,77 +221,88 @@ for x, y in xy_tuples:
 
 ![P28+19]
 
-前面已经知道Bellman最优方程要求![P28+15]，现在把![P28+15]代入上述不等式有
+即
 
 ![P28+20]
 
-所以，当![P28+20]时![P28+21]饿,吃![P28+22]饿,不吃![P28+2]进而![P28+23]饿![P28+24]饿,不吃![P28+2]，否则![P28+25]有![P28+21]饿,吃![P28+26]饿,不吃![P28+2]进而![P28+23]饿![P28+24]饿,吃![P28+2]。
+这时我们注意到，如果![P28+13]饱![P28+14]饱,吃![P28+2]，即![P28+21]，考虑到![P28+22]，上述不等式不可能成立，这时会有![P28+1]饿,吃![P28+15.2]饿,不吃![P28+2]，进而有![P28+13]饿![P28+14]饿,吃![P28+2]。
 
-综合上述分析,有以下两种情况。
+接下来，我们用反证法证明![P28+13]饿![P28+14]饿,吃![P28+2]。反设![P28+13]饿![P28+23]饿,吃![P28+2]，根据Bellman最优方程必然有![P28+13]饿![P28+14]饿,不吃![P28+2]。我们已经证明，![P28+13]饿![P28+14]饿,不吃![P28+2]时必然有![P28+13]饱![P28+14]饱,吃![P28+2]；我们又已经证明，当![P28+13]饱![P28+14]饱,吃![P28+2]时比如有![P28+13]饿![P28+14]饿,吃![P28+2]，这样就得到了矛盾。所以，必然有![P28+13]饿![P28+14]饿,吃![P28+2]。这相当于固定了![P28+24]，这时不等式
 
-**情况I**：当![P28+20]时，有![P28+23]饿![P28+24]饿,不吃![P28+2]且![P28+23]饱![P28+24]饱,吃![P28+2]，将 ![P28+27]代入有
+![P28+12]
 
-![P28+32]饿,吃![P28+28]
+简化为
 
-![P28+23]饿![P28+24]饿,不吃![P28+29]
+![P28+24.1]
 
-![P28+23]饱![P28+24]饱,吃![P28+30]
+综合上述分析，有以下两种情况。
 
-![P28+32]饱,不吃![P28+31]
+**情况I**：当![P28+24.1]时，有![P28+13]饱![P28+14]饱,不吃![P28+2]且![P28+13]饿![P28+14]饿,吃![P28+2]，将 ![P28+27]代入有
 
-**情况II**：当![P28+25]时，有![P28+23]饿![P28+24]饿,吃![P28+2]且![P28+23]饱![P28+24]饱,吃![P28+2]，将![P28+33]代入有
+![P28+13]饿![P28+14]饿,吃![P28+28]
 
-![P28+23]饿![P28+24]饿,吃![P28+34]
+![P28+1]饿,不吃![P28+29]
 
-![P28+32]饿,不吃![P28+35]
+![P28+1]饱,吃![P28+30]
 
-![P28+23]饱![P28+24]饱,吃![P28+36]
+![P28+13]饱![P28+14]饱,不吃![P28+31]
 
-![P28+32]饱,不吃![P28+37]
+其中![P28+32]。
+
+**情况II**：当![P28+25]时，有![P28+13]饱![P28+14]饱,吃![P28+2]且![P28+13]饿![P28+14]饿,吃![P28+2]，将![P28+33]代入有
+
+![P28+13]饿![P28+14]饿,吃![P28+34]
+
+![P28+1]饿,不吃![P28+35]
+
+![P28+13]饱![P28+14]饱,吃![P28+36]
+
+![P28+1]饱,不吃![P28+37]
 
 其中![P28+38]。
 
 [P28+0]: https://latex.codecogs.com/gif.latex?\left(x,y\right)
-[P28+1]: https://latex.codecogs.com/gif.latex?q_\pi\left(\right.
+[P28+1]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
 [P28+2]: https://latex.codecogs.com/gif.latex?\left.\right\)
 [P28+3]: https://latex.codecogs.com/gif.latex?x,y\in\left[0,1\right]
 [P28+4]: https://latex.codecogs.com/gif.latex?\alpha,\beta,\gamma\in\left(0,1\right)
-[P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\gamma\right)>0
-[P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le&space;q_\pi\left(\right.
-[P28+7]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy&plus;\alpha\gamma&space;x-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y-\gamma^2y&plus;\gamma&space;y-\gamma&plus;1\le
-[P28+8]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2
-[P28+9]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2x-\alpha\gamma&space;x&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2x&plus;\gamma&space;x-\gamma^2y&plus;\gamma&space;y-3\gamma&space;&plus;3\le0
+[P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\right)>0
+[P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le{q_\pi}\left(\right.
+[P28+7]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy&plus;\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}y-3\beta\gammay-{\gamma^2}y&plus;\gammay-\gamma&plus;1\le
+[P28+8]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy-\alpha{\gamma^2}x&plus;2\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}x&plus;\beta{\gamma^2}y-\beta{\gamma^2}-\beta\gamma{x}-3\beta\gamma{y}&plus;5\beta\gamma-4\beta-{\gamma^2}y&plus;\gamma^2&plus;\gamma{y}-3\gamma&plus;2
+[P28+9]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}x-\alpha\gamma{x}-\beta{\gamma^2}x&plus;\beta\gamma{x}&plus;\beta\gamma^2-5\beta\gamma&plus;4\beta-\gamma^2&plus;2\gamma-1\le{0}
 [P28+10]: https://latex.codecogs.com/gif.latex?\left(1-\gamma\right)
-[P28+11]: https://latex.codecogs.com/gif.latex?-\alpha\gamma&space;x-\beta\gamma&space;y&plus;\gamma&space;x&plus;\gamma&space;y&plus;3\le0
-[P28+12]: https://latex.codecogs.com/gif.latex?\gamma&space;x\left(1-\alpha\right)&plus;\gamma&space;y\left(1-\gamma\right)&plus;3\le&space;0
-[P28+13]: https://latex.codecogs.com/gif.latex?\left.\right\)\ge&space;q_\pi\left(\right.
-[P28+14]: https://latex.codecogs.com/gif.latex?y=1
-[P28+15]: https://latex.codecogs.com/gif.latex?y=0
+[P28+11]: https://latex.codecogs.com/gif.latex?-\alpha\gamma{x}&plus;\beta\gamma{x}-\beta\gamma&plus;4\beta-\gamma&plus;1\le{0}
+[P28+12]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1&plus;4\beta}{1&plus;\beta&plus;\left(\alpha&plus;\beta\right)x}
+[P28+13]: https://latex.codecogs.com/gif.latex?v_\ast\left(\right.
+[P28+14]: https://latex.codecogs.com/gif.latex?\left.\right\)=q_\ast\left(\right.
+[P28+15]: https://latex.codecogs.com/gif.latex?x=0
+[P28+15.1]: https://latex.codecogs.com/gif.latex?\gamma<1<\frac{1&plus;4\beta}{1&plus;\beta}
+[P28+15.2]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\pi\left(\right.
 [P28+16]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;2\alpha\gamma&space;x&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y&plus;\gamma^2x-\gamma^2-\gamma&space;x&plus;4\gamma-3\le
 [P28+17]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2
 [P28+18]: https://latex.codecogs.com/gif.latex?-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1\le0
 [P28+19]: https://latex.codecogs.com/gif.latex?\alpha\gamma&space;y-\alpha\gamma&plus;4\alpha-\beta\gamma&space;y&plus;\gamma-1\le0
-[P28+20]: https://latex.codecogs.com/gif.latex?\gamma\le\frac{1-4\alpha}{1-\alpha}
-[P28+21]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
-[P28+22]: https://latex.codecogs.com/gif.latex?\left.\right\)\le&space;q_\ast\left(\right.
-[P28+23]: https://latex.codecogs.com/gif.latex?v_\ast\left(\right.
-[P28+24]: https://latex.codecogs.com/gif.latex?\left.\right\)=q_\ast\left(\right.
-[P28+25]: https://latex.codecogs.com/gif.latex?\gamma>\frac{1-4\alpha}{1-\alpha}
+[P28+20]: https://latex.codecogs.com/gif.latex?\gamma\le\frac{1-4\alpha}{1-\alpha&plus;\left(\alpha-\beta\right)y}
+[P28+21]: https://latex.codecogs.com/gif.latex?y=0
+[P28+22]: https://latex.codecogs.com/gif.latex?\gamma>0>\frac{1-4\alpha}{1-\alpha}
+[P28+23]: https://latex.codecogs.com/gif.latex?\left.\right\)\neq{q_\ast}\left(\right.
+[P28+24]: https://latex.codecogs.com/gif.latex?x=1
+[P28+24.1]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1+4\beta}{1+\alpha+2\beta}
+[P28+25]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1+4\beta}{1+\alpha+2\beta} 
 [P28+26]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\ast\left(\right.
-[P28+27]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(0,0\right)
-[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{2}{1-\gamma}
-[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(-\alpha\gamma+4\alpha+\gamma-3\right)
-[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
-[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(\beta\gamma-4\beta-\gamma+2\right)
-[P28+32]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
+[P28+27]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,1\right)
+[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(-2\alpha\gamma+4\alpha-3\beta\gamma+3\gamma-3\right)}
+[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma+\gamma^2+\gamma-2\right)}
+[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(\alpha\gamma^2+\alpha\gamma-3\beta\gamma-\gamma^2+1\right)}
+[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(2\alpha\gamma+\beta\gamma-4\beta-2\gamma+2\right)}
+[P28+32]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{I}=\left(1-\gamma\right)\left(1-\left(1-\alpha-\beta\right)\gamma\right)
 [P28+33]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,0\right)
 [P28+34]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-3\alpha\gamma&plus;4\alpha+3\gamma-3\right)
 [P28+35]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma&plus;\gamma^2&plus;\gamma-2\right)
 [P28+36]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
-[P28+37]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma+4\beta\gamma-4\beta+&plus;\gamma^2-3\gamma+2\right)
-
+[P28+37]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma+4\beta\gamma-4\beta&plus;\gamma^2-3\gamma+2\right)
 [P28+38]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha\right)\gamma\right)
-
 
 ## 第29页第13行
 
@@ -319,7 +332,7 @@ for x, y in xy_tuples:
 
 [P29L21+1]: https://latex.codecogs.com/gif.latex?v_\ast\left(\textrm{full}\right)=5
 
-## 第29第第23行
+## 第29页第23行
 
 ![P29L23-0]，![P29L23-1]，![P29L23-2]，![P29L23-3]
 
@@ -337,20 +350,31 @@ for x, y in xy_tuples:
 [P29L23+2]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{none}\right)=5
 [P29L23+3]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{eat}\right)=\frac{21}{11}
 
-## 第30页第4行~第20行
+## 第30页第4行~第25行
 
 ### 求解有误，更改如下
 
-**情况I**：当![P28+20]时，最优策略为
+**情况I**：当![P28+24.1]时，最优策略为
 
-![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃
+![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]不吃.
+
+即饿时吃，饱时不吃。
 
 **情况II**：当![P28+25]时，最优策略为
 
-![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]吃
+![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]吃.
+
+即一直吃。
+
+对于一个特定的数值，求解则更加明显。例如，当![P30L21+0]，![P30L21+1]，![P30L21+2]时，2.3.2节已经求得了最优动作价值，此时动作价值满足![P28+1]饿,不吃![P28+26]饿,吃![P28+2]且![P28+1]饱,吃![P28+26]饱,不吃![P28+2]。所以，它对应的最优策略为
+
+![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃.
 
 [P30L5+0]: https://latex.codecogs.com/gif.latex?\pi_\ast\left(\right.
 [P30L5+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=
+[P30L21+0]: https://latex.codecogs.com/gif.latex?\alpha=\frac{2}{3}
+[P30L21+1]: https://latex.codecogs.com/gif.latex?\beta=\frac{3}{4}
+[P30L21+2]: https://latex.codecogs.com/gif.latex?\gamma=\frac{4}{5}
 
 ## 第31页第12行
 
@@ -407,13 +431,13 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P34L2-0]
 
-[P34L2-0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+[P34L2-0]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)-\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)v_*\left(\text{\sffamily{\itshape{s'}}}\right)}\ge\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{rp\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}\qquad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 
 ### 改为
 
 ![P34L2+0]
 
-[P34L2+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}
+[P34L2+0]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)-\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)v\left(\text{\sffamily{\itshape{s'}}}\right)}\ge\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{rp\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}\qquad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}
 
 ## 第36页第2行
 
@@ -1282,7 +1306,47 @@ maximize
 
 ## 第164页代码清单8-2
 
-`learn()`方法中计算`y`的代码有误，应参照代码清单8-1进行计算。
+代码改为
+
+```
+class AdvantageActorCriticAgent(QActorCriticAgent):
+    def __init__(self, env, actor_kwargs, critic_kwargs, gamma=0.99):
+        self.action_n = env.action_space.n
+        self.gamma = gamma
+        self.discount = 1.
+        
+        self.actor_net = self.build_network(output_size=self.action_n,
+                output_activation=tf.nn.softmax,
+                loss=tf.losses.categorical_crossentropy,
+                **actor_kwargs)
+        self.critic_net = self.build_network(output_size=1,
+                **critic_kwargs)
+    
+    def learn(self, observation, action, reward, next_observation, done):
+        x = observation[np.newaxis]
+        u = reward + (1. - done) * self.gamma * \
+                self.critic_net.predict(next_observation[np.newaxis])
+        td_error = u - self.critic_net.predict(x)
+        
+        # 训练执行者网络
+        x_tensor = tf.convert_to_tensor(observation[np.newaxis],
+                dtype=tf.float32)
+        with tf.GradientTape() as tape:
+            pi_tensor = self.actor_net(x_tensor)[0, action]
+            logpi_tensor = tf.math.log(tf.clip_by_value(pi_tensor, 1e-6, 1.))
+            loss_tensor = -self.discount * td_error * logpi_tensor
+        grad_tensors = tape.gradient(loss_tensor, self.actor_net.variables)
+        self.actor_net.optimizer.apply_gradients(zip(
+                grad_tensors, self.actor_net.variables))
+        
+        # 训练评论者网络
+        self.critic_net.fit(x, u, verbose=0)
+        
+        if done:
+            self.discount = 1.
+        else:
+            self.discount *= self.gamma
+```
 
 ## 第176页第8行
 
