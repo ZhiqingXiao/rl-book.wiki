@@ -2,7 +2,7 @@
 
 ### 行数计算方法
 
-本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。小节标题、公式、内联代码记入行数，章标题、图、表、代码清单及它们的题注不计入行数。
+本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。小节标题、公式、内联代码、本章要点记入行数，章标题、图、表、代码清单及它们的题注不计入行数。
 
 [i]: https://latex.codecogs.com/gif.latex?i
 
@@ -439,6 +439,14 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 [P34L2+0]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)-\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{p\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)v\left(\text{\sffamily{\itshape{s'}}}\right)}\ge\sum\limits_{\text{\sffamily{\itshape{s'}}},r}{rp\left(\text{\sffamily{\itshape{s'}}},r|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}\qquad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\text{\sffamily{\itshape{a}}}\in\mathcal{A}
 
+## 第35页第25行
+
+可以应用下列线性规划求解最优动作价值
+
+### 改为
+
+可以应用下列线性规划求解最优状态价值
+
 ## 第36页第2行
 
 ![P29L13-0]
@@ -621,7 +629,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 [P42L13+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)={\mathop{\rm{E}}\nolimits}_{\pi'}\left[v_\pi\left({\text{\sffamily{\itshape{S}}}_t}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le{\mathop{\rm{E}}\nolimits_{\pi'}}\left[&space;{q_\pi\left({{\text{\sffamily{\itshape{S}}}_t},{\text{\sffamily{\itshape{A}}}_t}}&space;\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}&space;\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 [P42L14+0]: https://latex.codecogs.com/gif.latex?\pi'
 [P42L14+1]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}
-[P43L0+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}_\pi'\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]=\mathrm{E}_{\pi'}\left[\mathrm{E}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]\le\mathrm{E}_{\pi'}\left[\mathrm{E}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]=\mathrm{E}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
+[P43L0+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]=\mathrm{E}_{\pi'}\left[\mathrm{E}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]\le\mathrm{E}_{\pi'}\left[\mathrm{E}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right]|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]=\mathrm{E}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},\text{\sffamily{\itshape{A}}}_{t&plus;\tau}\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
 [P43L1+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}_{\pi'}\left[q_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau},{\text{\sffamily{\itshape{A}}}_{t&plus;\tau}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]=\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{R_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
 [P43L3+0]: https://latex.codecogs.com/gif.latex?\mathrm{E}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;\tau}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]\le\mathop{\rm{E}}\nolimits_{\pi'}\left[&space;{{R_{t&plus;\tau&plus;1}}&plus;\gamma{v_\pi}\left({\text{\sffamily{\itshape{S}}}_{t&plus;\tau&plus;1}}\right)|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}}\right],\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S},\tau=0,1,2,\ldots
 [P43L5+0]: https://latex.codecogs.com/gif.latex?v_\pi\left(\text{\sffamily{\itshape{s}}}\right)=\mathrm{E}_{\pi'}\left[v_\pi\left(\text{\sffamily{\itshape{S}}}_t\right)|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
@@ -631,7 +639,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 [P43L9+0]: https://latex.codecogs.com/gif.latex?\le\mathrm{E}_{\pi'}\left[R_{t&plus;1}&plus;\gamma{{R_{t&plus;2}}&plus;\gamma^2R_{t&plus;3}&plus;\gamma^3v_\pi\left({{\text{\sffamily{\itshape{S}}}_{t&plus;3}}}\right)}|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L10+0]: https://latex.codecogs.com/gif.latex?\cdots
 [P43L11+0]: https://latex.codecogs.com/gif.latex?\le\mathrm{E}_{\pi'}\left[{R_{t&plus;1}}&plus;\gamma{R}_{t&plus;2}&plus;\gamma^2{R_{t&plus;3}}&plus;\gamma^3R_{t&plus;4}&plus;\cdots|{\text{\sffamily{\itshape{S}}}_t}=\text{\sffamily{\itshape{s}}}\right]
-[P43L12+0]: https://latex.codecogs.com/gif.latex?\le\mathrm{E}_{\pi'}\left[G_t|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
+[P43L12+0]: https://latex.codecogs.com/gif.latex?=\mathrm{E}_{\pi'}\left[G_t|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L13+0]: https://latex.codecogs.com/gif.latex?=v_{\pi'}\left(\text{\sffamily{\itshape{s}}}\right)
 
 ## 第52页代码清单3-10
