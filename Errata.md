@@ -1368,6 +1368,30 @@ class AdvantageActorCriticAgent(QActorCriticAgent):
 
 [P176L8+0]: https://latex.codecogs.com/gif.latex?\frac{\sigma^2}{2\theta}\left(1-e^{-2\theta{t}}\right)
 
+## 第178页算法9-3第2.2.2步
+
+![P178A3-0]
+
+[P178A3-0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S'}}},\pi\left(\text{\sffamily{\itshape{S'}}};\boldsymbol{\theta}\right)\right)
+
+### 改为
+
+![P178A3+0]
+
+[P178A3+0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma{q}\left(\text{\sffamily{\itshape{S'}}},\pi\left(\text{\sffamily{\itshape{S'}}};\boldsymbol{\theta}_\text{target}\right);\mathbf{w}_\text{target}\right)
+
+## 第179页算法9-4第2.2.3步
+
+![P179A4-0]
+
+[P179A4-0]: https://latex.codecogs.com/gif.latex?U=R&plus;\gamma\min_{i=0,1}q\left(\text{\sffamily{\itshape{S'}}},\pi\left(\text{\sffamily{\itshape{S'}}};\boldsymbol{\theta}_\text{target}\right);\mathbf{w}^{\left(i\right)}\right)
+
+### 改为
+
+![P179A4+0]
+
+[P179A4+0]: https://latex.codecogs.com/gif.latex?U\leftarrow{R}&plus;\gamma\min_{i=0,1}q\left(\text{\sffamily{\itshape{S'}}},\text{\sffamily{\itshape{A'}}};\mathbf{w}^{\left(i\right)}_\text{target}\right)
+
 ## 第180页第8行
 
 下一观测![P180L8-0]。
@@ -1404,6 +1428,14 @@ class AdvantageActorCriticAgent(QActorCriticAgent):
 [P181L1+0]: https://latex.codecogs.com/gif.latex?\left|\dot{\Theta}_t\right|
 
 值![P181L1+0]和
+
+## 第189页
+
+`gym[atari]`已官方支持Windows。在Windows、macOS、Linux系统下均只需用下列命令就可以完成`gym[atari]`的安装：
+
+```
+pip install --upgrade gym[atari]
+```
 
 ## 第204页第5~6行
 
