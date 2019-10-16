@@ -86,17 +86,17 @@ sympy.solve_linear_system(system,
 
 ![P24L2+0]饱![P24L3+0]
 
+![P24L4+0]饿,不吃![P24L6+0]
+
 ![P24L4+0]饿,吃![P24L4+1]
 
 ![P24L5+0]
 
-![P24L4+0]饿,不吃![P24L6+0]
-
-![P24L4+0]饱,吃![P24L7+0]
-
 ![P24L4+0]饱,不吃![P24L8+0]
 
 ![P24L9+0]
+
+![P24L4+0]饱,吃![P24L7+0]
 
 其中
 
@@ -181,37 +181,17 @@ for x, y in xy_tuples:
 
 ### 求解有误，更改如下
 
-接下来，我们对这个Bellman最优方程进行进一步的分析。比较Bellman最优方程和Bellman期望方程可以发现，Bellman最优方程的解正是在Bellman期望方程中![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们用Bellman期望方程的解的形式来表示Bellman最优方程的解，并比较其中![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小，以及![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
+接下来，我们对这个Bellman最优方程进行进一步的分析。比较Bellman最优方程和Bellman期望方程可以发现，Bellman最优方程的解正是在Bellman期望方程中![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们用Bellman期望方程的解的形式来表示Bellman最优方程的解，并比较其中![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小，以及![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
 
 ![P28+5]
 
 进而比较大小可以只比较分母部分。
 
-首先来比较![P28+1]饱,吃![P28+2]和![P28+1]饱,不吃![P28+2]的大小。注意到![P28+1]饱,吃![P28+6]饱,不吃![P28+2]等价于
-
-![P28+7]
-
-![P28+8]
-
-即
-
-![P28+9]
-
-两边除以![P28+10]可得
-
-![P28+11]
-
-即
-
-![P28+12]
-
-这时我们注意到，如果![P28+13]饿![P28+14]饿,不吃![P28+2]，即![P28+15]，考虑到![P28+15.1]，上述不等式不可能成立，这时会有![P28+1]饱,吃![P28+15.2]饱,不吃![P28+2]，进而有![P28+13]饱![P28+14]饱,吃![P28+2]。
-
-接下来比较![P28+1]饿,吃![P28+2]和![P28+1]饿,不吃![P28+2]的大小。注意到![P28+1]饿,吃![P28+6]饿,不吃![P28+2]等价于
-
-![P28+16]
+首先来比较![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。注意到![P28+1]饿,不吃![P28+6]饿,不吃![P28+2]等价于
 
 ![P28+17]
+
+![P28+16]
 
 即
 
@@ -221,45 +201,83 @@ for x, y in xy_tuples:
 
 ![P28+19]
 
+注意到![P28+81]，上述不等式等价于
+
+![P28+83].
+
+接下来比较![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小。注意到![P28+1]饱,不吃![P28+6]饱,吃![P28+2]等价于
+![P28+8]
+
+![P28+7]
+
 即
 
-![P28+20]
+![P28+9]
 
-这时我们注意到，如果![P28+13]饱![P28+14]饱,吃![P28+2]，即![P28+21]，考虑到![P28+22]，上述不等式不可能成立，这时会有![P28+1]饿,吃![P28+15.2]饿,不吃![P28+2]，进而有![P28+13]饿![P28+14]饿,吃![P28+2]。
+两边除以![P28+10]可得
 
-接下来，我们用反证法证明![P28+13]饿![P28+14]饿,吃![P28+2]。反设![P28+13]饿![P28+23]饿,吃![P28+2]，根据Bellman最优方程必然有![P28+13]饿![P28+14]饿,不吃![P28+2]。我们已经证明，![P28+13]饿![P28+14]饿,不吃![P28+2]时必然有![P28+13]饱![P28+14]饱,吃![P28+2]；我们又已经证明，当![P28+13]饱![P28+14]饱,吃![P28+2]时比如有![P28+13]饿![P28+14]饿,吃![P28+2]，这样就得到了矛盾。所以，必然有![P28+13]饿![P28+14]饿,吃![P28+2]。这相当于固定了![P28+24]，这时不等式
+![P28+11]
 
-![P28+12]
+注意到![P28+82]，上述不等式等价于
 
-简化为
+![P28+12].
 
-![P28+24.1]
+综合上述分析，有以下四种情况。
 
-综合上述分析，有以下两种情况。
+**情况I**：![P28+1]饿,不吃![P28+6.1]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,不吃![P28+2]且![P28+13]饱![P28+14]饱,吃![P28+2]，以及![P28+15]且![P28+21]。相应条件简化为![P28+1A]且![P28+1B]，最优价值简化为
 
-**情况I**：当![P28+24.1]时，有![P28+13]饱![P28+14]饱,不吃![P28+2]且![P28+13]饿![P28+14]饿,吃![P28+2]，将 ![P28+27]代入有
+![P28+13]饿![P28+14]饿,不吃![P28+1P]
 
-![P28+13]饿![P28+14]饿,吃![P28+28]
+![P28+1]饿,吃![P28+1Q]
 
-![P28+1]饿,不吃![P28+29]
+![P28+1]饱,不吃![P28+1R]
 
-![P28+1]饱,吃![P28+30]
+![P28+13]饱![P28+14]饱,吃![P28+1S]
 
-![P28+13]饱![P28+14]饱,不吃![P28+31]
-
-其中![P28+32]。
-
-**情况II**：当![P28+25]时，有![P28+13]饱![P28+14]饱,吃![P28+2]且![P28+13]饿![P28+14]饿,吃![P28+2]，将![P28+33]代入有
-
-![P28+13]饿![P28+14]饿,吃![P28+34]
+**情况II**：![P28+1]饿,不吃![P28+6]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,吃![P28+2]且![P28+13]饱![P28+14]饱,吃![P28+2]，以及![P28+24]且![P28+21]。相应条件简化为![P28+2A]且![P28+2B]，最优价值简化为
 
 ![P28+1]饿,不吃![P28+35]
 
-![P28+13]饱![P28+14]饱,吃![P28+36]
+![P28+13]饿![P28+14]饿,吃![P28+34]
 
 ![P28+1]饱,不吃![P28+37]
 
-其中![P28+38]。
+![P28+13]饱![P28+14]饱,吃![P28+36]
+
+其中
+
+![P28+2D].
+
+**情况III**：![P28+1]饿,不吃![P28+6.1]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6.1]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,不吃![P28+2]且![P28+13]饱![P28+14]饱,不吃![P28+2]，以及![P28+15]且![P28+21.1]。相应条件简化为![P28+3A]且![P28+3B]，最优价值简化为
+
+![P28+13]饿![P28+14]饿,不吃![P28+1Q]
+
+![P28+1]饿,吃![P28+3Q]
+
+![P28+13]饱![P28+14]饱,不吃![P28+3R]
+
+![P28+1]饱,吃![P28+3S]
+
+
+其中
+
+![P28+3D].
+
+**情况IV**：![P28+1]饿,不吃![P28+6]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6.1]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,吃![P28+2]且![P28+13]饱![P28+14]饱,不吃![P28+2]，以及![P28+24]且![P28+21.1]。相应条件简化为![P28+4A]且![P28+4B]，最优价值简化为
+
+![P28+1]饿,不吃![P28+29]
+
+![P28+13]饿![P28+14]饿,吃![P28+28]
+
+![P28+13]饱![P28+14]饱,不吃![P28+31]。
+
+![P28+1]饱,吃![P28+30]
+
+其中
+
+![P28+4D].
+
+
 
 [P28+0]: https://latex.codecogs.com/gif.latex?\left(x,y\right)
 [P28+1]: https://latex.codecogs.com/gif.latex?q_\ast\left(\right.
@@ -268,41 +286,57 @@ for x, y in xy_tuples:
 [P28+4]: https://latex.codecogs.com/gif.latex?\alpha,\beta,\gamma\in\left(0,1\right)
 [P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\right)>0
 [P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le{q_\pi}\left(\right.
-[P28+7]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy&plus;\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}y-3\beta\gammay-{\gamma^2}y&plus;\gammay-\gamma&plus;1\le
-[P28+8]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy-\alpha{\gamma^2}x&plus;2\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}x&plus;\beta{\gamma^2}y-\beta{\gamma^2}-\beta\gamma{x}-3\beta\gamma{y}&plus;5\beta\gamma-4\beta-{\gamma^2}y&plus;\gamma^2&plus;\gamma{y}-3\gamma&plus;2
-[P28+9]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}x-\alpha\gamma{x}-\beta{\gamma^2}x&plus;\beta\gamma{x}&plus;\beta\gamma^2-5\beta\gamma&plus;4\beta-\gamma^2&plus;2\gamma-1\le{0}
+[P28+6.1]: https://latex.codecogs.com/gif.latex?\left.\right\)>{q_\pi}\left(\right.
+[P28+7]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy&plus;\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}y-3\beta\gamma{y}-{\gamma^2}y&plus;\gamma{y}-\gamma&plus;1
+[P28+8]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy-\alpha{\gamma^2}x&plus;2\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}x&plus;\beta{\gamma^2}y-\beta{\gamma^2}-\beta\gamma{x}-3\beta\gamma{y}&plus;5\beta\gamma-4\beta-{\gamma^2}y&plus;\gamma^2&plus;\gamma{y}-3\gamma&plus;2\le
+[P28+9]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}x-\alpha\gamma{x}-\beta{\gamma^2}x&plus;\beta\gamma{x}&plus;\beta\gamma^2-5\beta\gamma&plus;4\beta-\gamma^2&plus;2\gamma-1\ge{0}
 [P28+10]: https://latex.codecogs.com/gif.latex?\left(1-\gamma\right)
-[P28+11]: https://latex.codecogs.com/gif.latex?-\alpha\gamma{x}&plus;\beta\gamma{x}-\beta\gamma&plus;4\beta-\gamma&plus;1\le{0}
-[P28+12]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1&plus;4\beta}{1&plus;\beta&plus;\left(\alpha&plus;\beta\right)x}
+[P28+11]: https://latex.codecogs.com/gif.latex?-\alpha\gamma{x}&plus;\beta\gamma{x}-\beta\gamma&plus;4\beta&plus;\gamma-1\ge{0}
+[P28+12]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\beta}{1-\beta&plus;\left(\beta-\alpha\right)x}
 [P28+13]: https://latex.codecogs.com/gif.latex?v_\ast\left(\right.
 [P28+14]: https://latex.codecogs.com/gif.latex?\left.\right\)=q_\ast\left(\right.
 [P28+15]: https://latex.codecogs.com/gif.latex?x=0
-[P28+15.1]: https://latex.codecogs.com/gif.latex?\gamma<1<\frac{1&plus;4\beta}{1&plus;\beta}
-[P28+15.2]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\pi\left(\right.
-[P28+16]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;2\alpha\gamma&space;x&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y&plus;\gamma^2x-\gamma^2-\gamma&space;x&plus;4\gamma-3\le
-[P28+17]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2
-[P28+18]: https://latex.codecogs.com/gif.latex?-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1\le0
-[P28+19]: https://latex.codecogs.com/gif.latex?\alpha\gamma&space;y-\alpha\gamma&plus;4\alpha-\beta\gamma&space;y&plus;\gamma-1\le0
-[P28+20]: https://latex.codecogs.com/gif.latex?\gamma\le\frac{1-4\alpha}{1-\alpha&plus;\left(\alpha-\beta\right)y}
+[P28+16]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;2\alpha\gamma&space;x&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha-\beta\gamma^2xy&plus;\beta\gamma^2y-3\beta\gamma&space;y&plus;\gamma^2x-\gamma^2-\gamma&space;x&plus;4\gamma-3
+[P28+17]: https://latex.codecogs.com/gif.latex?\alpha\gamma^2xy-\alpha\gamma^2x&plus;2\alpha\gamma&space;x-\beta\gamma^2xy-2\beta\gamma&space;y&plus;\gamma^2x-\gamma&space;x&plus;2\gamma-2\le
+[P28+18]: https://latex.codecogs.com/gif.latex?-\alpha\gamma^2y&plus;\alpha\gamma^2&plus;\alpha\gamma&space;y-5\alpha\gamma&plus;4\alpha&plus;\beta\gamma^2y-\beta\gamma&space;y-\gamma^2&plus;2\gamma-1\ge0
+[P28+19]: https://latex.codecogs.com/gif.latex?\alpha\gamma{y}-\alpha\gamma&plus;4\alpha-\beta\gamma&space;y&plus;\gamma-1\ge0
 [P28+21]: https://latex.codecogs.com/gif.latex?y=0
-[P28+22]: https://latex.codecogs.com/gif.latex?\gamma>0>\frac{1-4\alpha}{1-\alpha}
-[P28+23]: https://latex.codecogs.com/gif.latex?\left.\right\)\neq{q_\ast}\left(\right.
+[P28+21.1]: https://latex.codecogs.com/gif.latex?y=1
 [P28+24]: https://latex.codecogs.com/gif.latex?x=1
 [P28+24.1]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1+4\beta}{1+\alpha+2\beta}
 [P28+25]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1+4\beta}{1+\alpha+2\beta} 
 [P28+26]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\ast\left(\right.
-[P28+27]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,1\right)
-[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(-2\alpha\gamma+4\alpha-3\beta\gamma+3\gamma-3\right)}
-[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma+\gamma^2+\gamma-2\right)}
-[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(\alpha\gamma^2+\alpha\gamma-3\beta\gamma-\gamma^2+1\right)}
-[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{I}}{\left(2\alpha\gamma+\beta\gamma-4\beta-2\gamma+2\right)}
-[P28+32]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{I}=\left(1-\gamma\right)\left(1-\left(1-\alpha-\beta\right)\gamma\right)
-[P28+33]: https://latex.codecogs.com/gif.latex?\left(x,y\right)=\left(1,0\right)
+[P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(-2\alpha\gamma+4\alpha-3\beta\gamma+3\gamma-3\right)}
+[P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma+\gamma^2+\gamma-2\right)}
+[P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(\alpha\gamma^2+\alpha\gamma-3\beta\gamma-\gamma^2+1\right)}
+[P28+31]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(2\alpha\gamma+\beta\gamma-4\beta-2\gamma+2\right)}
 [P28+34]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-3\alpha\gamma&plus;4\alpha+3\gamma-3\right)
 [P28+35]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma&plus;\gamma^2&plus;\gamma-2\right)
 [P28+36]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
 [P28+37]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{II}}\left(-\alpha\gamma^2&plus;2\alpha\gamma+4\beta\gamma-4\beta&plus;\gamma^2-3\gamma+2\right)
-[P28+38]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha\right)\gamma\right)
+[P28+82]: https://latex.codecogs.com/gif.latex?1-\beta&plus;\left(\beta-\alpha\right)x>0
+[P28+83]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\alpha}{1-\alpha&plus;\left(\alpha-\beta\right)y}
+[P28+81]: https://latex.codecogs.com/gif.latex?1-\alpha&plus;\left(\alpha-\beta\right)y>0
+[P28+1A]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\alpha}{1-\alpha}
+[P28+1B]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\beta}{1-\beta}
+[P28+1P]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(-\alpha\gamma&plus;4\alpha&plus;\gamma-3\right)
+[P28+1Q]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{-2}{1-\gamma}
+[P28+1R]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
+[P28+1S]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(\beta\gamma&plus;4\beta-\gamma+2\right)
+[P28+2A]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\alpha}{1-\alpha}
+[P28+2B]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\beta}{1-\alpha}
+[P28+2D]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha\right)\gamma\right)
+[P28+3A]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\alpha}{1-\beta}
+[P28+3B]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\beta}{1-\beta}
+[P28+3P]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{III}}\left(-\alpha\gamma^2&plus;2\alpha\gamma&plus;\gamam^2&plus;\gamma-2\right)
+[P28+3Q]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{III}}\left(-4\alpha\gamma&plus;4\alpha&plus;\beta\gamma^2-3\beta\gamma-\gamma^2&plus;4\gamma-3\right)
+[P28+3R]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{III}}\left(2\beta\gamma-4\beta-2\gamma&plus;2\right)
+[P28+3S]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{III}}\left(\beta\gamma^2-3\beta\gamma-\gamma^2&plus;1\right)
+[P28+3D]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{III}=\left(1-\gamma\right)\left(1-\left(1-\beta\right)\gamma\right)
+[P28+4A]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\alpha}{1-\beta}
+[P28+4B]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\beta}{1-\alpha}
+[P28+4D]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{IV}=\left(1-\gamma\right)\left(1-\left(1-\alpha-\beta\right)\gamma\right)
+
 
 ## 第29页第13行
 
@@ -345,36 +379,47 @@ for x, y in xy_tuples:
 
 ![P29L23+0]，![P29L23+1]，![P29L23+2]，![P29L23+3]
 
-[P29L23+0]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{none}\right)=\frac{35}{11}
-[P29L23+1]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{eat}\right)=\frac{6}{11}
-[P29L23+2]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{none}\right)=5
-[P29L23+3]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{eat}\right)=\frac{21}{11}
+[P29L23+0]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{none}\right)=\frac{6}{11}
+[P29L23+1]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{hungry},\textrm{eat}\right)=\frac{35}{11}
+[P29L23+2]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{none}\right)=\frac{21}{11}
+[P29L23+3]: https://latex.codecogs.com/gif.latex?q_\ast\left(\textrm{full},\textrm{eat}\right)=5
 
 ## 第30页第4行~第25行
 
 ### 求解有误，更改如下
 
-**情况I**：当![P28+24.1]时，最优策略为
+**情况I**：当![P28+1A]且![P28+1B]时，最优策略为
 
-![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]不吃.
+![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃.
 
-即饿时吃，饱时不吃。
+即饿时不吃，饱时吃。
 
-**情况II**：当![P28+25]时，最优策略为
+**情况II**：当![P28+2A]且![P28+2B]时，最优策略为
 
 ![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]吃.
 
 即一直吃。
 
-对于一个特定的数值，求解则更加明显。例如，当![P30L21+0]，![P30L21+1]，![P30L21+2]时，2.3.2节已经求得了最优动作价值，此时动作价值满足![P28+1]饿,不吃![P28+26]饿,吃![P28+2]且![P28+1]饱,吃![P28+26]饱,不吃![P28+2]。所以，它对应的最优策略为
+**情况III**：当![P28+3A]且![P28+3B]时，最优策略为
 
-![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃.
+![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]不吃.
+
+即一直不吃。
+
+**情况IV**：当![P28+4A]且![P28+4B]时，最优策略为
+
+![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]不吃.
+
+即饿时吃，饱时不吃。
+
+对于一个特定的数值，求解则更加明显。例如，当![P30L21+0]，![P30L21+1]，![P30L21+2]时，2.3.2节已经求得了最优动作价值，此时动作价值满足![P28+1]饿,不吃![P28+26]饿,吃![P28+2]且![P28+1]饱,吃![P28+26]饱,不吃![P28+2]。所以，它对应的最优策略为![P30L5+0]饿![P30L22+0]饱![P30L5+1]吃.
 
 [P30L5+0]: https://latex.codecogs.com/gif.latex?\pi_\ast\left(\right.
 [P30L5+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=
 [P30L21+0]: https://latex.codecogs.com/gif.latex?\alpha=\frac{2}{3}
 [P30L21+1]: https://latex.codecogs.com/gif.latex?\beta=\frac{3}{4}
 [P30L21+2]: https://latex.codecogs.com/gif.latex?\gamma=\frac{4}{5}
+[P30L22+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\pi_\ast\left(\right.
 
 ## 第31页第12行
 
