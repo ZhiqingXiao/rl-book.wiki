@@ -306,6 +306,7 @@ for x, y in xy_tuples:
 [P28+24.1]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1+4\beta}{1+\alpha+2\beta}
 [P28+25]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1+4\beta}{1+\alpha+2\beta} 
 [P28+26]: https://latex.codecogs.com/gif.latex?\left.\right\)>q_\ast\left(\right.
+[P28+27]: https://latex.codecogs.com/gif.latex?\left.\right\)<q_\ast\left(\right.
 [P28+28]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(-2\alpha\gamma+4\alpha-3\beta\gamma+3\gamma-3\right)}
 [P28+29]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(2\alpha\gamma-\beta\gamma^2-2\beta\gamma+\gamma^2+\gamma-2\right)}
 [P28+30]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{\Delta_\mathrm{IV}}{\left(\alpha\gamma^2+\alpha\gamma-3\beta\gamma-\gamma^2+1\right)}
@@ -324,7 +325,7 @@ for x, y in xy_tuples:
 [P28+1R]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}
 [P28+1S]: https://latex.codecogs.com/gif.latex?\left.\right\)=\frac{1}{1-\gamma}\left(\beta\gamma&plus;4\beta-\gamma+2\right)
 [P28+2A]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\alpha}{1-\alpha}
-[P28+2B]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\beta}{1-\alpha}
+[P28+2B]: https://latex.codecogs.com/gif.latex?\gamma\ge\frac{1-4\beta}{1-\alpha}
 [P28+2D]: https://latex.codecogs.com/gif.latex?\Delta_\mathrm{II}=\left(1-\gamma\right)\left(1-\left(1-\alpha\right)\gamma\right)
 [P28+3A]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\alpha}{1-\beta}
 [P28+3B]: https://latex.codecogs.com/gif.latex?\gamma<\frac{1-4\beta}{1-\beta}
@@ -388,31 +389,31 @@ for x, y in xy_tuples:
 
 ### 求解有误，更改如下
 
-**情况I**：当![P28+1A]且![P28+1B]时，最优策略为
+**情况I**：![P28+1]饿,不吃![P28+6.1]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]，即![P28+1A]且![P28+1B]。这种情况的最优策略是
 
 ![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]吃.
 
 即饿时不吃，饱时吃。
 
-**情况II**：当![P28+2A]且![P28+2B]时，最优策略为
+**情况II**：![P28+1]饿,不吃![P28+6]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]，即![P28+2A]且![P28+2B]。这种情况的最优策略是
 
 ![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]吃.
 
 即一直吃。
 
-**情况III**：当![P28+3A]且![P28+3B]时，最优策略为
+**情况III**：![P28+1]饿,不吃![P28+6.1]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6.1]饱,吃![P28+2]，即![P28+3A]且![P28+3B]。这种情况的最优策略是
 
 ![P30L5+0]饿![P30L5+1]不吃，![P30L5+0]饱![P30L5+1]不吃.
 
 即一直不吃。
 
-**情况IV**：当![P28+4A]且![P28+4B]时，最优策略为
+**情况IV**：![P28+1]饿,不吃![P28+6]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6.1]饱,吃![P28+2]，即![P28+4A]且![P28+4B]。这种情况的最优策略是
 
 ![P30L5+0]饿![P30L5+1]吃，![P30L5+0]饱![P30L5+1]不吃.
 
 即饿时吃，饱时不吃。
 
-对于一个特定的数值，求解则更加明显。例如，当![P30L21+0]，![P30L21+1]，![P30L21+2]时，2.3.2节已经求得了最优动作价值，此时动作价值满足![P28+1]饿,不吃![P28+26]饿,吃![P28+2]且![P28+1]饱,吃![P28+26]饱,不吃![P28+2]。所以，它对应的最优策略为![P30L5+0]饿![P30L22+0]饱![P30L5+1]吃.
+对于一组特定的数值，求解则更加直接。例如，当![P30L21+0]，![P30L21+1]，![P30L21+2]时，2.3.2节已经求得了最优动作价值，此时动作价值满足![P28+1]饿,不吃![P28+27]饿,吃![P28+2]且![P28+1]饱,不吃![P28+27]饱,吃![P28+2]。所以，它对应的最优策略为![P30L5+0]饿![P30L22+0]饱![P30L5+1]吃.
 
 [P30L5+0]: https://latex.codecogs.com/gif.latex?\pi_\ast\left(\right.
 [P30L5+1]: https://latex.codecogs.com/gif.latex?\left.\right\)=
