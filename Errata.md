@@ -918,6 +918,42 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P92A14+2]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}}\right){\left[U-v\left(\text{\sffamily{\itshape{s}}}\right)\right]}^2,\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 [P92A14+3]: https://latex.codecogs.com/gif.latex?v\left(\text{\sffamily{\itshape{s}}}\right)\leftarrow{q}\left(\text{\sffamily{\itshape{s}}}\right)+\alpha{e}\left(\text{\sffamily{\itshape{s}}}\right)\left[U-v\left(\text{\sffamily{\itshape{s}}}\right)\right],\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 
+## 第92页第11行、第93页第12行、第94页代码清单5-1第1行
+
+Taxi-v2
+
+### 改为
+
+Taxi-v3
+
+（共3处。Gym 0.15.2版本Taxi-v2变更地图为Taxi-v3）
+
+## 第93行图5-5
+
+```
++---------+
+|R: | : :G|
+| : : : : |
+| : : : : |
+| | : | : |
+|Y| : |B: |
++---------+
+```
+
+### 改为
+
+```
++---------+
+|R: | : :G|
+| : | : : |
+| : : : : |
+| | : | : |
+|Y| : |B: |
++---------+
+```
+
+（Gym 0.15.2版本Taxi-v2变更地图为Taxi-v3）
+
 ## 第99页代码清单5-12
 
 ### 改为
