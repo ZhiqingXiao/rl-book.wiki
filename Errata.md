@@ -52,7 +52,6 @@
 
 [P20L24+0]: https://latex.codecogs.com/gif.latex?\left.\right\)=\textrm{E}_\pi\left[G_t\mid\text{\sffamily{\itshape{S}}}_t=\right.
 [P20L24+1]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{A}}}_t=
-[P20L24+2]: https://latex.codecogs.com/gif.latex?\left\right]
 
 ## 第22页第18行
 
@@ -309,8 +308,8 @@ for x, y in xy_tuples:
 [P28+3]: https://latex.codecogs.com/gif.latex?x,y\in\left[0,1\right]
 [P28+4]: https://latex.codecogs.com/gif.latex?\alpha,\beta,\gamma\in\left(0,1\right)
 [P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\right)>0
-[P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le{q_\pi}\left(\right.
-[P28+6.1]: https://latex.codecogs.com/gif.latex?\left.\right\)>{q_\pi}\left(\right.
+[P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le{q_\ast}\left(\right.
+[P28+6.1]: https://latex.codecogs.com/gif.latex?\left.\right\)>{q_\ast}\left(\right.
 [P28+7]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy&plus;\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}y-3\beta\gamma{y}-{\gamma^2}y&plus;\gamma{y}-\gamma&plus;1
 [P28+8]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy-\alpha{\gamma^2}x&plus;2\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}x&plus;\beta{\gamma^2}y-\beta{\gamma^2}-\beta\gamma{x}-3\beta\gamma{y}&plus;5\beta\gamma-4\beta-{\gamma^2}y&plus;\gamma^2&plus;\gamma{y}-3\gamma&plus;2\le
 [P28+9]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}x-\alpha\gamma{x}-\beta{\gamma^2}x&plus;\beta\gamma{x}&plus;\beta\gamma^2-5\beta\gamma&plus;4\beta-\gamma^2&plus;2\gamma-1\ge{0}
