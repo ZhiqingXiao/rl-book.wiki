@@ -95,7 +95,7 @@ system = sympy.Matrix((
         (-gamma, 0, 1, 0, 0, 0, -2),
         ((alpha-1)*gamma, -alpha*gamma, 0, 1, 0, 0, 4*alpha-3),
         (-beta*gamma, (beta-1)*gamma, 0, 0, 1, 0, -4*beta+2),
-        (0, -gamma, 0, 0, 0, 1, 1) ))
+        (0, -gamma, 0, 0, 0, 1, 1) )) # 标准形式的系数矩阵
 sympy.solve_linear_system(system,
         v_hungry, v_full,
         q_hungry_none, q_hungry_eat, q_full_none, q_full_eat)
@@ -183,7 +183,7 @@ v_hungry, v_full = symbols('v_hungry v_full')
 q_hungry_eat, q_hungry_none, q_full_eat, q_full_none = \
         symbols('q_hungry_eat q_hungry_none q_full_eat q_full_none')
 xy_tuples = ((0, 0), (1, 0), (0, 1), (1, 1))
-for x, y in xy_tuples:
+for x, y in xy_tuples: # 分类讨论
     system = sympy.Matrix((
             (1, 0, x-1, -x, 0, 0, 0),
             (0, 1, 0, 0, -y, y-1, 0),
@@ -204,7 +204,7 @@ for x, y in xy_tuples:
 
 ### 求解有误，更改如下
 
-接下来，我们对这个Bellman最优方程进行进一步的分析。比较Bellman最优方程和Bellman期望方程可以发现，Bellman最优方程的解正是在Bellman期望方程中![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们用Bellman期望方程的解的形式来表示Bellman最优方程的解，并比较其中![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小，以及![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
+接下来进一步分析这个方程组。比较最优价值的方程组和一般策略的价值方程组可以发现，最优策略价值方程组的解正是在一般策略方程组的解中![P28+0]分别取(0,0)、(0,1)、(1,0)、(1,1)得到。所以，我们用一般策略价值方程组的解的形式来表示最优价值方程组的解，并比较其中![P28+1]饱,不吃![P28+2]和![P28+1]饱,吃![P28+2]的大小，以及![P28+1]饿,不吃![P28+2]和![P28+1]饿,吃![P28+2]的大小。在比较时，注意到![P28+3]并且已经假设![P28+4]。所以可以验证
 
 ![P28+5]
 
@@ -542,6 +542,14 @@ def evaluate_bellman(env, policy, gamma=1.):
 ![P38L21+0]
 
 [P38L21+0]: https://latex.codecogs.com/gif.latex?d\left(&space;{t\left(&space;{\text{\sffamily{\itshape{x}}}'}&space;\right),t\left(&space;{\text{\sffamily{\itshape{x}}}''}&space;\right)}&space;\right)&space;<&space;\gamma&space;d\left(&space;{\text{\sffamily{\itshape{x}}}',\text{\sffamily{\itshape{x}}}''}&space;\right)
+
+## 第38页第24~25行
+
+用动作价值表示动作价值的形式
+
+### 改为
+
+用状态价值表示状态价值的形式
 
 ## 第39页第5行~第7行
 
@@ -1179,7 +1187,7 @@ agent = SARSALambdaAgent(env)
 
 但是，在实际应用中，无法事先知道这个值，所以
 
-## 第129页第13行和第18行（2处）、第130页第4行、第131页第4行和第5行
+## 第139页第13行和第18行（2处）、第140页第4行、第141页第4行和第5行
 
 ![P129L13-0]
 
@@ -1190,18 +1198,6 @@ agent = SARSALambdaAgent(env)
 ![P129L13+0]
 
 [P129L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
-
-## 第140页第4行
-
-得到![P140L4-0]。
-
-[P140L4-0]: https://latex.codecogs.com/gif.latex?\Psi_t=\gamma^t\left[R_t&plus;v\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]
-
-### 改为
-
-得到![P140L4+0]。
-
-[P140L4+0]: https://latex.codecogs.com/gif.latex?\Psi_t=\gamma^t\left[R_t&plus;\gamma{v}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)\right]
 
 ## 第140页算法8-1第2.2步
 
@@ -1417,49 +1413,64 @@ maximize
 [P162L11+0]: https://latex.codecogs.com/gif.latex?\dot\Theta'_t\in\left[{-4\pi,4\pi}\right]
 [P162L11+1]: https://latex.codecogs.com/gif.latex?\dot\Theta''_t\in\left[{-9\pi,9\pi}\right]
 
+## 第163页代码清单8-1
+
+其中的`learn()`函数有误
+
 ## 第164页代码清单8-2
 
-代码改为
+其中的`learn()`函数代码改为
 
 ```
-class AdvantageActorCriticAgent(QActorCriticAgent):
-    def __init__(self, env, actor_kwargs, critic_kwargs, gamma=0.99):
-        self.action_n = env.action_space.n
-        self.gamma = gamma
-        self.discount = 1.
-        
-        self.actor_net = self.build_network(output_size=self.action_n,
-                output_activation=tf.nn.softmax,
-                loss=tf.losses.categorical_crossentropy,
-                **actor_kwargs)
-        self.critic_net = self.build_network(output_size=1,
-                **critic_kwargs)
+def learn(self, observation, action, reward, next_observation, done):
+    x = observation[np.newaxis] # 特征
+    u = reward + (1. - done) * self.gamma * self.critic_net.predict(
+            next_observation[np.newaxis]) # 评论者目标
+    td_error = u - self.critic_net.predict(x)
     
-    def learn(self, observation, action, reward, next_observation, done):
-        x = observation[np.newaxis]
-        u = reward + (1. - done) * self.gamma * \
-                self.critic_net.predict(next_observation[np.newaxis])
-        td_error = u - self.critic_net.predict(x)
-        
-        # 训练执行者网络
-        x_tensor = tf.convert_to_tensor(observation[np.newaxis],
-                dtype=tf.float32)
-        with tf.GradientTape() as tape:
-            pi_tensor = self.actor_net(x_tensor)[0, action]
-            logpi_tensor = tf.math.log(tf.clip_by_value(pi_tensor, 1e-6, 1.))
-            loss_tensor = -self.discount * td_error * logpi_tensor
-        grad_tensors = tape.gradient(loss_tensor, self.actor_net.variables)
-        self.actor_net.optimizer.apply_gradients(zip(
-                grad_tensors, self.actor_net.variables))
-        
-        # 训练评论者网络
-        self.critic_net.fit(x, u, verbose=0)
-        
-        if done:
-            self.discount = 1.
-        else:
-            self.discount *= self.gamma
+    # 训练执行者网络
+    x_tensor = tf.convert_to_tensor(observation[np.newaxis],
+            dtype=tf.float32)
+    with tf.GradientTape() as tape:
+        pi_tensor = self.actor_net(x_tensor)[0, action]
+        logpi_tensor = tf.math.log(tf.clip_by_value(pi_tensor, 1e-6, 1.))
+        loss_tensor = -self.discount * td_error * logpi_tensor
+    grad_tensors = tape.gradient(loss_tensor, self.actor_net.variables)
+    self.actor_net.optimizer.apply_gradients(zip(
+            grad_tensors, self.actor_net.variables)) # 更新执行者网络
+    
+    # 训练评论者网络
+    self.critic_net.fit(x, u, verbose=0) # 更新评论者网络
+    
+    if done:
+        self.discount = 1. # 为下一回合初始化累计折扣
+    else:
+        self.discount *= self.gamma # 进一步累计折扣
 ```
+
+## 第172页第17行
+
+![P172L17-0]
+
+[P172L17-0]: https://latex.codecogs.com/gif.latex?{q_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s,}}}\pi\left(\text{\sffamily{\itshape{s}}};{\boldsymbol{\theta}}\right)\right)=r\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)&plus;\gamma\sum\limits_{s'}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\boldsymbol{\theta}\right)}\right){v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)},\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+### 改为
+
+![P172L17+0]
+
+[P172L17+0]: https://latex.codecogs.com/gif.latex?{q_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};{\boldsymbol{\theta}}\right)\right)=r\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s'}}};\boldsymbol{\theta}\right)\right){v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)},\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+
+## 第173页第2~4行、第6行、第9行（共5处）
+
+![P173L2-0]
+
+[P173L2-0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}};\pi\left(\boldsymbol{\theta}\right)\right)\nabla{v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)}
+
+改为
+
+![P173L2+0]
+
+[P173L2+0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)\nabla{v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)}
 
 ## 第176页第8行
 
