@@ -1063,7 +1063,7 @@ agent = SARSALambdaAgent(env)
 
 ## 第105页算法6-5
 
-### 删去该算法
+删去该算法
 
 ## 第106页算法6-6第2.1步
 
@@ -1413,9 +1413,56 @@ maximize
 [P162L11+0]: https://latex.codecogs.com/gif.latex?\dot\Theta'_t\in\left[{-4\pi,4\pi}\right]
 [P162L11+1]: https://latex.codecogs.com/gif.latex?\dot\Theta''_t\in\left[{-9\pi,9\pi}\right]
 
+## 第162页第17行
+
+单5-7中的`qlearning()`函数
+
+### 改为
+
+单5-7中的`play_sarsa()`函数
+
 ## 第163页代码清单8-1
 
-其中的`learn()`函数有误
+其中的`learn()`函数代码改为
+
+```
+def learn(self, observation, action, reward, next_observation, done,
+        next_action=None):
+    # 训练执行者网络
+    x = observation[np.newaxis]
+    u = self.critic_net.predict(x)
+    q = u[0, action]
+    x_tensor = tf.convert_to_tensor(x, dtype=tf.float32)
+    with tf.GradientTape() as tape:
+        pi_tensor = self.actor_net(x_tensor)[0, action]
+        logpi_tensor = tf.math.log(tf.clip_by_value(pi_tensor,
+                1e-6, 1.))
+        loss_tensor = -self.discount * q * logpi_tensor
+    grad_tensors = tape.gradient(loss_tensor, self.actor_net.variables)
+    self.actor_net.optimizer.apply_gradients(zip(
+            grad_tensors, self.actor_net.variables))
+    
+    # 训练评论者网络
+    u[0, action] = reward
+    if not done:
+        q = self.critic_net.predict(
+                next_observation[np.newaxis])[0, next_action]
+        u[0, action] += self.gamma * q
+    self.critic_net.fit(x, u, verbose=0)
+    
+    if done:
+        self.discount = 1.
+    else:
+        self.discount *= self.gamma
+```
+
+## 第164页第1行
+
+中的`qlearning()`函数
+
+### 改为
+
+中的`play_qlearning()`函数
 
 ## 第164页代码清单8-2
 
@@ -1447,6 +1494,14 @@ def learn(self, observation, action, reward, next_observation, done):
     else:
         self.discount *= self.gamma # 进一步累计折扣
 ```
+
+## 第168页第3行
+
+的`qlearning()`函数联合起来
+
+### 改为
+
+的`play_qlearning()`函数联合起来
 
 ## 第172页第17行
 
