@@ -792,6 +792,14 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 [P64L3+0]: https://latex.codecogs.com/gif.latex?v\leftarrow&space;v&plus;\frac{\rho}{c}\left(g-v\right)
 
+## 第64页第9行
+
+算法4-7给出了每次方法加权重要性采样
+
+### 改为
+
+算法4-7给出了每次访问加权重要性采样
+
 ## 第77页第2行
 
 ![P77L2-0]
