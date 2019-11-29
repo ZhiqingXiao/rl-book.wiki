@@ -1,5 +1,7 @@
 # 《强化学习：原理与Python实现》勘误
 
+（2019年8月第1版第1次印刷）
+
 ### 行数计算方法
 
 本勘误文档中，行数计算“第![i]行”（![i]=0,1,2,...）是从0开始计数的。小节标题、公式、内联代码、注意、本章要点记入行数，章标题、图、表、代码清单及它们的题注不计入行数。
@@ -468,12 +470,11 @@ def play_once(env, policy):
         loc = np.unravel_index(state, env.shape)
         print('状态 = {}, 位置 = {}'.format(state, loc), end=' ')
         action = np.random.choice(env.nA, p=policy[state])
-        next_state, reward, done, _ = env.step(action)
+        state, reward, done, _ = env.step(action)
         print('动作 = {}, 奖励 = {}'.format(action, reward))
         total_reward += reward
         if done:
             break
-        state = next_state
     return total_reward
 ```
 
@@ -601,7 +602,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 进而易知![P37L19-0]，所以![P37L19+1]是压缩映射。
 
-[P37L18-0]: https://latex.codecogs.com/gif.latex?\le&space;\gamma&space;\left|&space;{v'\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)&space;-&space;v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right|,
+[P37L18-0]: https://latex.codecogs.com/gif.latex?\le\gamma\left|{v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left(\text{\sffamily{\itshape{s'}}}\right)}\right|,
 
 [P37L19-0]: https://latex.codecogs.com/gif.latex?\left|&space;{{t_*}\left(&space;{v'}&space;\right)\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)&space;-&space;{t_*}\left(&space;{v''}&space;\right)\left(&space;\text{\sffamily{\itshape{s}}}&space;\right)}&space;\right|&space;\le&space;\gamma&space;\left|&space;{v'\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)&space;-&space;v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right|&space;\le&space;\gamma&space;d\left(&space;{v',v''}&space;\right)
 
@@ -621,7 +622,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 [P39L15+0]: https://latex.codecogs.com/gif.latex?{t_*}\left({v'}\right)\left(\text{\sffamily{\itshape{s}}}\right)-{t_*}\left({v''}\right)\left(\text{\sffamily{\itshape{s}}}\right)
 
-[P39L16+0]: https://latex.codecogs.com/gif.latex?=\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)v'\left({\text{\sffamily{\itshape{s'}}}}\right)}}\right]-\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{A}}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&space;&plus;&space;\gamma&space;\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal&space;S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)v''\left(&space;{\text{\sffamily{\itshape{s'}}}}&space;\right)}&space;\right]
+[P39L16+0]: https://latex.codecogs.com/gif.latex?=\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)v'\left({\text{\sffamily{\itshape{s'}}}}\right)}}\right]-\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in{\mathcal{A}}}\left[{r\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}&space;\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)v''\left({\text{\sffamily{\itshape{s'}}}}\right)}\right]
 
 [P37L17+0]: https://latex.codecogs.com/gif.latex?\le\mathop{\max}\limits_{\text{\sffamily{\itshape{a}}}\in\mathcal{A}}\left|{\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}\in{\mathcal{S}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)\left({v'\left(&space;{\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s'}}}}\right)}\right)}}\right|
 
@@ -1600,7 +1601,7 @@ agent = SARSALambdaAgent(env)
 
 ### 改为
 
-2.2（决定初始状态动作对）选择状态![mathsf_S]，用![P140A1+1]得到动作![mathsf_A]；
+2.2（决定初始状态）选择状态![mathsf_S]；
 
 ## 第145页算法8-5第2.4步
 
@@ -1688,8 +1689,8 @@ maximize
 
 ![P157A11+0]，![P157A11+1]
 
-[P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left(&space;{&space;\cdot&space;|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
-[P157A11+1]: https://latex.codecogs.com/gif.latex?\bf{z}\leftarrow{\bf{g}}-\max\left\\{{\frac{{{{\bf{k}}^{\textrm{T}}}{\bf{g}}-\delta}}{{{{\bf{k}}^{\textrm{T}}}{\bf{k}}}},0}\right\\}{\bf{k}}
+[P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
+[P157A11+1]: https://latex.codecogs.com/gif.latex?\mathbf{z}\leftarrow\mathbf{g}-\max\left\\{\frac{\bf{k}^\textrm{T}\bf{g}-\delta}{\mathbf{k}^\textrm{T}\mathbf{k}},0\right\\}\mathbf{k}
 
 ## 第157页算法8-11
 将第3.3步重新编号为第3.2.4步。
@@ -1860,7 +1861,7 @@ def learn(self, observation, action, reward, next_observation, done):
 
 ![P172L17+0]
 
-[P172L17+0]: https://latex.codecogs.com/gif.latex?{q_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};{\boldsymbol{\theta}}\right)\right)=r\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s'}}};\boldsymbol{\theta}\right)\right){v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)},\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
+[P172L17+0]: https://latex.codecogs.com/gif.latex?{q_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};{\boldsymbol{\theta}}\right)\right)=r\left(\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)&plus;\gamma\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right){v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)},\quad\text{\sffamily{\itshape{s}}}\in\mathcal{S}
 
 ## 第173页第2~4行、第6行、第9行（共5处）
 
