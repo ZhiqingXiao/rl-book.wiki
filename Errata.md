@@ -254,13 +254,13 @@ for x, y in xy_tuples: # 分类讨论
 
 **情况I**：![P28+1]饿,不吃![P28+6.1]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,不吃![P28+2]且![P28+13]饱![P28+14]饱,吃![P28+2]，以及![P28+15]且![P28+21]。相应条件简化为![P28+1A]且![P28+1B]，最优价值简化为
 
-![P28+13]饿![P28+14]饿,不吃![P28+1P]
+![P28+1]饿,吃![P28+1P]
 
-![P28+1]饿,吃![P28+1Q]
+![P28+13]饿![P28+14]饿,不吃![P28+1Q]
 
-![P28+1]饱,不吃![P28+1R]
+![P28+13]饱![P28+14]饱,吃![P28+1R]
 
-![P28+13]饱![P28+14]饱,吃![P28+1S]
+![P28+1]饱,不吃![P28+1S]
 
 **情况II**：![P28+1]饿,不吃![P28+6]饿,吃![P28+2]且![P28+1]饱,不吃![P28+6]饱,吃![P28+2]。这时有![P28+13]饿![P28+14]饿,吃![P28+2]且![P28+13]饱![P28+14]饱,吃![P28+2]，以及![P28+24]且![P28+21]。相应条件简化为![P28+2A]且![P28+2B]，最优价值简化为
 
@@ -312,7 +312,7 @@ for x, y in xy_tuples: # 分类讨论
 [P28+2]: https://latex.codecogs.com/gif.latex?\left.\right\)
 [P28+3]: https://latex.codecogs.com/gif.latex?x,y\in\left[0,1\right]
 [P28+4]: https://latex.codecogs.com/gif.latex?\alpha,\beta,\gamma\in\left(0,1\right)
-[P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha&space;x-\beta&space;y\right)\right)>0
+[P28+5]: https://latex.codecogs.com/gif.latex?\Delta=\left(1-\gamma\right)\left(1-\left(1-\alpha{x}-\beta{y}\right)\right)>0
 [P28+6]: https://latex.codecogs.com/gif.latex?\left.\right\)\le{q_\ast}\left(\right.
 [P28+6.1]: https://latex.codecogs.com/gif.latex?\left.\right\)>{q_\ast}\left(\right.
 [P28+7]: https://latex.codecogs.com/gif.latex?\alpha{\gamma^2}xy&plus;\alpha\gamma{x}-\beta{\gamma^2}xy&plus;\beta{\gamma^2}y-3\beta\gamma{y}-{\gamma^2}y&plus;\gamma{y}-\gamma&plus;1
@@ -733,7 +733,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 ```
 
 ## 第54页第15行
-[//]: # (201911)
 
 ![P54L15-0]
 
@@ -746,7 +745,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P54L15+0]: https://latex.codecogs.com/gif.latex?\frac{1}{c}\sum\nolimits_{i=1}^c{g_i}
 
 ## 第57页算法4-2第1步，第58页算法4-4第1步（共2处）
-[//]: # (201911)
 
 初始化动作价值估计
 
@@ -789,7 +787,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P60L21+0]: https://latex.codecogs.com/gif.latex?\sum\limits_\text{\sffamily{\itshape{a}}}{\pi'\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}\right){q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}=\frac{\varepsilon}{{\left|{{\mathcal{A}}\left(\text{\sffamily{\itshape{s}}}\right)}\right|}}\sum\limits_\text{\sffamily{\itshape{a}}}{{q_\pi&space;}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}&plus;\left({1-\varepsilon}\right)\mathop{\max&space;}\limits_\text{\sffamily{\itshape{a}}}{q_\pi}\left({\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)
 
 ## 第61页第4行
-[//]: # (201911)
 
 ![P60L4-0]
 
@@ -800,15 +797,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 ![P60L4+0]
 
 [P60L4+0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{a'}}}}{\pi'\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}=\frac{\varepsilon}{\left|\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)\right|}\sum\limits_\text{\sffamily{\itshape{a}}}{q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}&plus;\left(1-\varepsilon\right)\mathop{\max}\limits_\text{\sffamily{\itshape{a}}}q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
-
-
-[//]: # (## 第61页算法4-6第2.3.3步)
-[//]: # (201911)
-[//]: # (![P61A6-0])
-[P61A6-0]: https://latex.codecogs.com/gif.latex?\pi\left({\text{\sffamily{\itshape{A}}}^*}|{\text{\sffamily{\itshape{S}}}_t}\right)\leftarrow1-\varepsilon
-[//]: # (### 改为)
-[//]: # (![P61A6+0])
-[P61A6+0]: https://latex.codecogs.com/gif.latex?\pi\left({\text{\sffamily{\itshape{A}}}^*}|{\text{\sffamily{\itshape{S}}}_t}\right)\leftarrow\pi\left(\text{\sffamily{\itshape{A}}}^*|\text{\sffamily{\itshape{S}}}_t\right)&plus;\left(1-\varepsilon\right)
 
 ## 第63页第13行
 
@@ -839,7 +827,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 算法4-7给出了每次访问加权重要性采样
 
 ## 第64页算法4-7第2.4.2步
-[//]: # (201911)
 
 ![P64A7-0]
 
@@ -852,7 +839,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P64A7+0]: https://latex.codecogs.com/gif.latex?\rho{\left[G-q\left({\text{\sffamily{\itshape{S}}}_t},{\text{\sffamily{\itshape{A}}}_t}\right)\right]^2}
 
 ## 第65页算法4-8第2.2步
-[//]: # (201911)
 
 ![P65A8-0]
 
@@ -865,7 +851,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P65A8+0]: https://latex.codecogs.com/gif.latex?\text{\sffamily{\itshape{S}}}_0,\text{\sffamily{\itshape{A}}}_0,R_1,{\text{\sffamily{\itshape{S}}}_1},{\text{\sffamily{\itshape{A}}}_1},R_2,\ldots,\text{\sffamily{\itshape{S}}}_{T-1},\text{\sffamily{\itshape{A}}}_{T-1},R_T,\text{\sffamily{\itshape{S}}}_T
 
 ## 第67页第6行
-[//]: # (201911)
 
 是有将1张A牌计算为11点。
 
@@ -874,7 +859,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 是否将1张A牌计算为11点。
 
 ## 第71页第7行
-[//]: # (201911)
 
 最优价值和最优价值函数
 
@@ -883,7 +867,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 最优策略和最优价值函数
 
 ## 第75页第8行
-[//]: # (201911)
 
 ![P75L8-0]
 
@@ -920,7 +903,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P77L15+0]: https://latex.codecogs.com/gif.latex?U_{t:t&plus;n}^{\left(q\right)}=\left\\{\begin{matrix}{R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{n-1}{R}_{t&plus;n}&plus;{\gamma^n}q\left({{\text{\sffamily{\itshape{S}}}_{t&plus;n}},{\text{\sffamily{\itshape{A}}}_{t&plus;n}}}\right),}&t&plus;n<T,\\\\R_{t&plus;1}&plus;\gamma{R}_{t&plus;2}&plus;\cdots&plus;\gamma^{T-t-1}R_T,&t&plus;n\ge{T}.\end{matrix}\right.
 
 ## 第79页算法5-2第2.1步
-[//]: # (201911)
 
 2.1（初始化状态动作对）
 
@@ -928,7 +910,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 2.1（初始化状态）
 
 ## 第81页算法5-4输出
-[//]: # (201911)
 
 输出：动作价值估计
 
@@ -965,7 +946,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P85L11+0]: https://latex.codecogs.com/gif.latex?=\prod\limits_{\tau=t+1}^{t&plus;n-1}{\frac{{\pi\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}{{b\left(\text{\sffamily{\itshape{A}}}_\tau|\text{\sffamily{\itshape{S}}}_\tau\right)}}}
 
 ## 第85页算法5-10输出
-[//]: # (201911)
 
 若是最优策略控制则还是输出策略
 
@@ -982,7 +962,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 初始化状态
 
 ## 第87页第14行
-[//]: # (201911)
 
 使得从![mathsfs]<sub>状态</sub>更倾向于选择
 
@@ -991,7 +970,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 使得从![mathsfs]<sub>开始</sub>更倾向于选择
 
 ## 第88页算法5-12第2.1步
-[//]: # (201911)
 
 2.1（初始化状态动作对）
 
@@ -1000,7 +978,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 2.1（初始化状态）
 
 ## 第88页算法5-12第2.2.4步
-[//]: # (201911)
 
 ![P88A12-0]
 
@@ -1038,7 +1015,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 [P90L8+1]: https://latex.codecogs.com/gif.latex?\left(1-\lambda\right)\lambda^{n-1}
 
 ## 第90页第13行
-[//]: # (201911)
 
 对的单步自益结果
 
@@ -1110,12 +1086,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 2.1（初始化状态和资格迹）选择状态![mathsf_S]，初始化资格迹![P92A14+0]。
 
 [P92A14+0]: https://latex.codecogs.com/gif.latex?e\left(\text{\sffamily{\itshape{s}}}\right)\leftarrow{0},\text{\sffamily{\itshape{s}}}\in\mathcal{S}
-
-[//]: # (## 第92页算法5-14第2.2步)
-[//]: # (201911)
-[//]: # (2.2（初始化状态动作对）)
-[//]: # (### 改为)
-[//]: # (2.2（初始化状态）)
 
 ## 第92页算法5-14第2.2.5步
 
@@ -1196,7 +1166,6 @@ agent = SARSALambdaAgent(env)
 ```
 
 ## 第100页第12行
-[//]: # (201911)
 
 ![P100L12-0]
 
@@ -1209,7 +1178,6 @@ agent = SARSALambdaAgent(env)
 [P100L12+0]: https://latex.codecogs.com/gif.latex?U_t^{\left(i\right)}=R_{t&plus;1}&plus;\gamma{q}^{\left(1-i\right)}\left({\text{\sffamily{\itshape{S}}}_{t&plus;1},\arg\max_\text{\sffamily{\itshape{a}}}q^{\left(i\right)}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1},\text{\sffamily{\itshape{a}}}\right)}&space;\right)
 
 ## 第100页第16行
-[//]: # (201911)
 
 形式为![P100L16-0]。
 
@@ -1259,7 +1227,6 @@ agent = SARSALambdaAgent(env)
 [P104A3+0]: https://latex.codecogs.com/gif.latex?\mathbf{w}\leftarrow\mathbf{w}&plus;\alpha\left[U-q\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)\right]\nabla{q}\left(\text{\sffamily{\itshape{S}}},\text{\sffamily{\itshape{A}}};\mathbf{w}\right)
 
 ## 第104页算法6-4第2.1步
-[//]: # (201911)
 
 2.1（初始化状态动作对）选择状态![mathsf_S]，再根据输入策略![pi]选择动作![mathsf_A]。
 
@@ -1268,14 +1235,10 @@ agent = SARSALambdaAgent(env)
 2.1（初始化状态）选择状态![mathsf_S]。
 
 ## 第104页算法6-4第2.2.3步、第106页算法6-7第2.2.3步（共2处）
-[//]: # (201911)
-[//]: # (## 第104页算法6-4第2.2.3步、第106页算法6-6第2.3.3步（共2处）)
 
 删去此步
 
 ## 第104页算法6-4第2.2.4步、第106页算法6-7第2.2.4步（共2处）
-[//]: # (201911)
-[//]: # (## 第104页算法6-4第2.2.4步、第106页算法6-6第2.3.4步（共2处）)
 
 如果是动作价值评估
 
@@ -1315,20 +1278,14 @@ agent = SARSALambdaAgent(env)
 
 
 ## 第106页算法6-7第2.1步
-[//]: # (201911)
-[//]: # (第106页算法6-6第2.2步)
 
 2.1（初始化状态动作对）选择状态![mathsf_S]，再根据输入策略![pi]选择动作![mathsf_A]。
-
-[//]: # (2.2（初始化状态动作对）选择状态![mathsf_S]，再根据输入策略![pi]选择动作![mathsf_A]。)
 
 ### 改为
 
 2.1（初始化状态和资格迹）选择状态![mathsf_S]，初始化资格迹![P106A6+0]。
 
 [P106A6+0]: https://latex.codecogs.com/gif.latex?\mathbf{z}\leftarrow\mathbf{0}
-
-[//]: # (2.2（初始化状态）选择状态![mathsf_S]。)
 
 ## 第109页算法6-8输出和第1步
 
@@ -1351,7 +1308,6 @@ agent = SARSALambdaAgent(env)
 决定策略
 
 ## 第111页算法6-9第2.1步、第113页算法6-10第2.1步（共2处）
-[//]: # (201911)
 
 2.1（初始化状态动作对）
 
@@ -1409,7 +1365,6 @@ agent = SARSALambdaAgent(env)
 
 
 ## 第128页算法7-1输入和第130页算法7-2输入（共2处）
-[//]: # (201911)
 
 输入：环境（无数学描述）、策略![pi]。
 
@@ -1418,7 +1373,6 @@ agent = SARSALambdaAgent(env)
 输入：环境（无数学描述）。
 
 ## 第128页算法7-1第2步和第130页算法7-2第2步（共2处）
-[//]: # (201911)
 
 2.（时序差分更新）
 
@@ -1529,10 +1483,6 @@ agent = SARSALambdaAgent(env)
 [P140A1+1]: https://latex.codecogs.com/gif.latex?\pi\left(\cdot|\text{\sffamily{\itshape{S}}};\boldsymbol{\theta}\right)
 
 ## 第140页算法8-1第2.3.1步
-[//]: # (201911)
-
-
-第140页算法8-1第2.3.1步
 
 得到采样![R]和
 
@@ -1632,7 +1582,6 @@ minimize
 maximize
 
 ## 第154页算法8-10第2.2步
-[//]: # (201911)
 
 2.2（决定初始动作）用![P154A1+1]得到动作![mathsf_A]；
 
@@ -1876,7 +1825,6 @@ def learn(self, observation, action, reward, next_observation, done):
 [P173L2+0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left(\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\pi\left(\text{\sffamily{\itshape{s}}};\boldsymbol{\theta}\right)\right)\nabla{v_{\pi\left(\boldsymbol{\theta}\right)}}\left(\text{\sffamily{\itshape{s'}}}\right)}
 
 ## 第175页算法9-1第2.2步
-[//]: # (201911)
 
 2.2（决定初始动作）
 
@@ -1898,7 +1846,6 @@ def learn(self, observation, action, reward, next_observation, done):
 [P176L8+0]: https://latex.codecogs.com/gif.latex?\frac{\sigma^2}{2\theta}\left(1-e^{-2\theta{t}}\right)
 
 ## 第177页算法9-2第2.1步和2.2步之间
-[//]: # (201911)
 
 ### 增加一步（新2.2步）
 
