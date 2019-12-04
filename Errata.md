@@ -1,4 +1,4 @@
-# 《强化学习：原理与Python实现》勘误
+# 《强化学习：原理与Python实现》更新与勘误
 
 （2019年8月第1版第1次印刷）
 
@@ -1909,18 +1909,51 @@ def learn(self, observation, action, reward, next_observation, done):
 
 [P180L8+0]: https://latex.codecogs.com/gif.latex?\left({\cos{\Theta_{t&plus;1}},\sin{\Theta_{t&plus;1}},\dot\Theta_{t&plus;1}}\right)
 
-## 第180页第18行
+
+## 第180页表9-1最右边一列
+
+| 倒立摆（Pendulum-v0）|
+|----------|
+| ![P180T1-1] |
+| ![P180T1-2] |
+| ![P180T1+3] |
+| ![P180T1+4] |
+
+[P180T1-1]: https://latex.codecogs.com/gif.latex?\[-\pi,\pi\)\times\left[-4\pi,4\pi\right]\times\left[-9\pi,9\pi\right]
+[P180T1-2]: https://latex.codecogs.com/gif.latex?{\left[-1,1\right]}^2\times\left[-4\pi,4\pi\right]\times\left[-9\pi,9\pi\right]
+
+### 改为
+
+| 倒立摆（Pendulum-v0）|
+|----------|
+| ![P180T1+1] |
+| ![P180T1+2] |
+| ![P180T1+3] |
+| ![P180T1+4] |
+
+[P180T1+1]: https://latex.codecogs.com/gif.latex?\[-\pi,\pi\)\times\left[-8,8\right]
+[P180T1+2]: https://latex.codecogs.com/gif.latex?\left[-1,1\right]}^2\times\left[-8,8\right]
+[P180T1+3]: https://latex.codecogs.com/gif.latex?\left[-2,2\right]
+[P180T1+4]: https://latex.codecogs.com/gif.latex?\left[-\pi^2-6.404,0\right]
+
+## 第180页第18-19行
 
 ![P180L18-0]在![P180L18+1]的主值区间
 
-[P180L18-0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}}-0.75\sin{\Theta}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
+![P180L19-0]
+
+[P180L18-0]: https://latex.codecogs.com/gif.latex?\Theta_{t&plus;1}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}}-0.75\sin{\Theta}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
+[P180L19-0]: https://latex.codecogs.com/gif.latex?\dot\Theta_{t&plus;1}\leftarrow\text{clip}\left({{{\dot\Theta_t}}-0.75\sin{\Theta_t}-0.15{\text{\sffamily{\itshape{A}}}_t}},-8,&plus;8\right)
 
 ### 改为
 
 ![P180L18+0]在![P180L18+1]的主值区间
 
-[P180L18+0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}_t}-0.75\sin{\Theta_t}-0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
+![P180L19+0]
+
+[P180L18+0]: https://latex.codecogs.com/gif.latex?{\Theta_{t&plus;1}}\leftarrow{\Theta_t}&plus;0.05\left({{{\dot\Theta}_t}&plus;0.75\sin{\Theta_t}&plus;0.15{\text{\sffamily{\itshape{A}}}_t}}\right)
 [P180L18+1]: https://latex.codecogs.com/gif.latex?\[-\pi,&plus;\pi\)
+[P180L19+0]: https://latex.codecogs.com/gif.latex?\dot\Theta_{t&plus;1}\leftarrow\text{clip}\left({{{\dot\Theta_t}}&plus;0.75\sin{\Theta_t}&plus;0.15{\text{\sffamily{\itshape{A}}}_t}},-8,&plus;8\right)
 
 ## 第181页第1行
 
