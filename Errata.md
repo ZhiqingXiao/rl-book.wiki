@@ -563,7 +563,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P39L7-0]
 
-[P39L5-0]: https://latex.codecogs.com/gif.latex?\left|t_\pi\left(v'\right)\left(\text{\sffamily{\itshape{s}}}\right)-t_\pi\left(v''\right)\left(\text{\sffamily{\itshape{s}}}\right)\right|\le\gamma\sum\limits_\text{\sffamily{\itshape{a}}}{\pi\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}&space;\right)\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}}\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}}&space;\left|v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s''}}}}\right)\right|&space;=&space;\gamma&space;d\left(v',v''\right)
+[P39L5-0]: https://latex.codecogs.com/gif.latex?\left|t_\pi\left(v'\right)\left(\text{\sffamily{\itshape{s}}}\right)-t_\pi\left(v''\right)\left(\text{\sffamily{\itshape{s}}}\right)\right|\le\gamma\sum\limits_\text{\sffamily{\itshape{a}}}{\pi\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}&space;\right)\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}}\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}}&space;\left|v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s'}}}}\right)\right|&space;=&space;\gamma&space;d\left(v',v''\right)
 [P39L6-0]: https://latex.codecogs.com/gif.latex?v',v''
 [P39L7-0]: https://latex.codecogs.com/gif.latex?d\left(t_\pi\left(v'\right),t_\pi\left(v''\right)\right)\le\gamma&space;d\left(v',v''\right)
 
@@ -575,7 +575,7 @@ def evaluate_bellman(env, policy, gamma=1.):
 
 ![P39L7+0]
 
-[P39L5+0]: https://latex.codecogs.com/gif.latex?\left|t_\pi\left(v'\right)\left(\text{\sffamily{\itshape{s}}}\right)-t_\pi\left(v''\right)\left(\text{\sffamily{\itshape{s}}}\right)\right|\le\gamma\sum\limits_\text{\sffamily{\itshape{a}}}{\pi\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}&space;\right)\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}}\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}}\left|v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s''}}}}\right)\right|=\gamma&space;d_\infty\left(v',v''\right)
+[P39L5+0]: https://latex.codecogs.com/gif.latex?\left|t_\pi\left(v'\right)\left(\text{\sffamily{\itshape{s}}}\right)-t_\pi\left(v''\right)\left(\text{\sffamily{\itshape{s}}}\right)\right|\le\gamma\sum\limits_\text{\sffamily{\itshape{a}}}{\pi\left({\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}}&space;\right)\sum\limits_{\text{\sffamily{\itshape{s'}}}}{p\left({\text{\sffamily{\itshape{s'}}}|\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}}\right)}}\mathop{\max}\limits_{\text{\sffamily{\itshape{s'}}}}\left|v'\left({\text{\sffamily{\itshape{s'}}}}\right)-v''\left({\text{\sffamily{\itshape{s'}}}}\right)\right|=\gamma&space;d_\infty\left(v',v''\right)
 [P39L7+0]: https://latex.codecogs.com/gif.latex?d_\infty\left(t_\pi\left(v'\right),t_\pi\left(v''\right)\right)\le\gamma&space;d_\infty\left(v',v''\right)
 
 ## 第39页第12行~第13行
@@ -1460,17 +1460,29 @@ agent = SARSALambdaAgent(env)
 
 减去基线![P139L17+0]
 
-## 第139页第13行和第18行（2处）、第140页第4行、第141页第4行和第5行
+## 第139页第13行和第18行（2处）
 
-![P129L13-0]
+![P139L13-0]
 
-[P129L13-0]: https://latex.codecogs.com/gif.latex?R_t&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+[P139L13-0]: https://latex.codecogs.com/gif.latex?R_t&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
 
 ### 改为
 
-![P129L13+0]
+![P139L13+0]
 
-[P129L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+[P139L13+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1}\right)
+
+## 第140页第4行
+
+![P140L4-0]
+
+[P140L4-0]: https://latex.codecogs.com/gif.latex?R_{t}&plus;v_\pi\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)
+
+### 改为
+
+![P140L4+0]
+
+[P140L4+0]: https://latex.codecogs.com/gif.latex?R_{t&plus;1}&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)
 
 ## 第140页算法8-1第2.2步
 
@@ -1489,6 +1501,16 @@ agent = SARSALambdaAgent(env)
 ### 改为
 
 得到奖励![R]和
+
+## 第141页第4行和第5行
+
+![P141L4-0]
+
+[P141L4-0]: https://latex.codecogs.com/gif.latex?R_t&plus;\gamma{v_\pi}\left(\text{\sffamily{\itshape{S}}}_{t&plus;1};\mathbf{w}\right)
+
+### 改为
+
+![P140L4+0]
 
 ## 第141页算法8-2的第2.2步至第2.3.3步，第143页算法8-4的第2.2步至第2.3.3步
 
@@ -1638,7 +1660,7 @@ maximize
 
 ![P157A11+0]，![P157A11+1]
 
-[P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}}\right)}\right)
+[P157A11+0]: https://latex.codecogs.com/gif.latex?{\bf{k}}\leftarrow{\nabla_{\boldsymbol{\theta}}}{d_{{\textrm{KL}}}}\left({\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{{\boldsymbol{\theta}}^{{\mathrm{EMA}}}}}\right)||\pi\left({\cdot|{\text{\sffamily{\itshape{S}}}_t};{\boldsymbol{\theta}}'}\right)}\right)
 [P157A11+1]: https://latex.codecogs.com/gif.latex?\mathbf{z}\leftarrow\mathbf{g}-\max\left\\{\frac{\bf{k}^\textrm{T}\bf{g}-\delta}{\mathbf{k}^\textrm{T}\mathbf{k}},0\right\\}\mathbf{k}
 
 ## 第157页算法8-11
