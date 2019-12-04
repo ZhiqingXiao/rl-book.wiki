@@ -718,6 +718,14 @@ def evaluate_bellman(env, policy, gamma=1.):
 [P43L12+0]: https://latex.codecogs.com/gif.latex?=\mathrm{E}_{\pi'}\left[G_t|\text{\sffamily{\itshape{S}}}_t=\text{\sffamily{\itshape{s}}}\right]
 [P43L13+0]: https://latex.codecogs.com/gif.latex?=v_{\pi'}\left(\text{\sffamily{\itshape{s}}}\right)
 
+## 第49页第12行
+
+这个函数使用theta作
+
+### 改为
+
+这个函数使用tolerant作
+
 ## 第52页代码清单3-10
 
 ### 代码改为
@@ -788,15 +796,15 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 ## 第61页第4行
 
-![P60L4-0]
+![P61L4-0]
 
-[P60L4-0]: https://latex.codecogs.com/gif.latex?q_{\pi'}\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)=\frac{\varepsilon}{\left|\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)\right|}\sum\limits_\text{\sffamily{\itshape{a}}}{q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}&plus;\left(1-\varepsilon\right)\mathop{\max}\limits_\text{\sffamily{\itshape{a}}}q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
+[P61L4-0]: https://latex.codecogs.com/gif.latex?q_{\pi'}\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)=\frac{\varepsilon}{\left|\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)\right|}\sum\limits_\text{\sffamily{\itshape{a}}}{q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}&plus;\left(1-\varepsilon\right)\mathop{\max}\limits_\text{\sffamily{\itshape{a}}}q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
 
 ## 改为
 
-![P60L4+0]
+![P61L4+0]
 
-[P60L4+0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{a'}}}}{\pi'\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}=\frac{\varepsilon}{\left|\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)\right|}\sum\limits_\text{\sffamily{\itshape{a}}}{q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}&plus;\left(1-\varepsilon\right)\mathop{\max}\limits_\text{\sffamily{\itshape{a}}}q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
+[P61L4+0]: https://latex.codecogs.com/gif.latex?\sum\limits_{\text{\sffamily{\itshape{a}}}}{\pi'\left(\text{\sffamily{\itshape{a}}}|\text{\sffamily{\itshape{s}}}\right)q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}=\frac{\varepsilon}{\left|\mathcal{A}\left(\text{\sffamily{\itshape{s}}}\right)\right|}\sum\limits_\text{\sffamily{\itshape{a}}}{q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)}&plus;\left(1-\varepsilon\right)\mathop{\max}\limits_\text{\sffamily{\itshape{a}}}q_\pi\left(\text{\sffamily{\itshape{s}}},\text{\sffamily{\itshape{a}}}\right)
 
 ## 第63页第13行
 
@@ -1022,7 +1030,6 @@ print("价值迭代 平均奖励：{}".format(np.mean(episode_rewards)))
 
 的单步自益结果
 
-
 ## 第90页第20行
 
 ![P90L20-0]，所以![P90L20-1]
@@ -1132,6 +1139,14 @@ Taxi-v3
 ```
 
 （Gym 0.15.2版本Taxi-v2变更地图为Taxi-v3）
+
+## 第98页第2行
+
+DoubleQLearnignAgent类
+
+### 改为
+
+DoubleQLearningAgent类
 
 ## 第99页代码清单5-12
 
@@ -1338,6 +1353,14 @@ agent = SARSALambdaAgent(env)
 [P112L14+0]: https://latex.codecogs.com/gif.latex?\delta_i
 [P112L14+1]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-q\left(\text{\sffamily{\itshape{S}}}_t,\text{\sffamily{\itshape{A}}}_t;\mathbf{w}\right)
 [P112L14+2]: https://latex.codecogs.com/gif.latex?\delta_t=U_t-v\left(\text{\sffamily{\itshape{S}}}_t;\mathbf{w}\right)
+
+## 第126页第10行
+
+再配合其他一些容易活动的
+
+### 改为
+
+再配合其他一些容易获得的
 
 ## 第127页第18行
 
@@ -1594,6 +1617,18 @@ minimize
 ### 改为
 
 maximize
+
+## 第149页第7行
+
+如果它们满足![P149L7-0]
+
+[P149L7-0]: https://latex.codecogs.com/gif.latex?\mathbf{p}_i\mathbf{F}\mathbf{p}_j=\mathbf{0}
+
+### 改为
+
+如果它们满足![P149L7+0]
+
+[P149L7+0]: https://latex.codecogs.com/gif.latex?\mathbf{p}_i^\text{T}\mathbf{F}\mathbf{p}_j=0
 
 ## 第151页第6行
 
