@@ -1,10 +1,13 @@
 # 《强化学习：原理与Python实现》更新与勘误
 
-### 2019年8月第1版第1次印刷 更新与勘误
-https://github.com/zhiqingxiao/rl-book/wiki/errata201908
+### 2019年08月第1版第1次印刷 更新与勘误
+https://nbviewer.jupyter.org/github/zhiqingxiao/rl-book/blob/master/errata/errata201908.ipynb
 
 ### 2019年11月第1版第2次印刷 更新与勘误
-https://github.com/zhiqingxiao/rl-book/wiki/errata201911
+https://nbviewer.jupyter.org/github/zhiqingxiao/rl-book/blob/master/errata/errata201911.ipynb
+
+### 2019年12月第1版第3次印刷 更新与勘误
+https://nbviewer.jupyter.org/github/zhiqingxiao/rl-book/blob/master/errata/errata201912.ipynb
 
 ### 如何查看我手上的书是什么时候第几次印刷的？
 
